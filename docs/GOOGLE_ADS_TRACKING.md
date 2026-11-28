@@ -7,10 +7,10 @@ This site tracks three conversion types for Google Ads:
 Set these in Vercel or your `.env.local`:
 
 ```bash
-NEXT_PUBLIC_GOOGLE_ADS_ID=AW-XXXXXXXXXX
-NEXT_PUBLIC_GOOGLE_ADS_GROWTH_AUDIT_LABEL=AbcDefGhiJk
-NEXT_PUBLIC_GOOGLE_ADS_VISIBILITY_AUDIT_LABEL=LmnOpqRsTu
-NEXT_PUBLIC_GOOGLE_ADS_CALL_BOOKED_LABEL=VwxYzAaBbCc
+NEXT_PUBLIC_GOOGLE_ADS_ID=AW-18599973276
+NEXT_PUBLIC_GOOGLE_ADS_GROWTH_AUDIT_LABEL=qOlsCN6i98AdEJyjlKVF
+NEXT_PUBLIC_GOOGLE_ADS_VISIBILITY_AUDIT_LABEL=41eUCOGi98AdEJyjlKVF
+NEXT_PUBLIC_GOOGLE_ADS_CALL_BOOKED_LABEL=jNhlCOSi98AdEJyjlKVF
 ```
 
 If any variable is unset, that conversion will not fire (no-op). The site will work normally.
@@ -39,8 +39,11 @@ If any variable is unset, that conversion will not fire (no-op). The site will w
 3. Open Tag Assistant and start recording
 4. Submit a form or click a Cal.com link
 5. Check Tag Assistant for:
-   - `config` event with your `AW-XXXXXXXXXX` ID
-   - `conversion` event with `send_to: AW-XXXXXXXXXX/YourLabel`
+   - `config` event with `AW-18599973276`
+   - `conversion` events with `send_to` values like:
+     - `AW-18599973276/qOlsCN6i98AdEJyjlKVF` (Growth Audit)
+     - `AW-18599973276/41eUCOGi98AdEJyjlKVF` (Visibility Audit)
+     - `AW-18599973276/jNhlCOSi98AdEJyjlKVF` (Call Booked)
 
 **Common issues:**
 - Conversion not firing → check env var is set and matches Google Ads
