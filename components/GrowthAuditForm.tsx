@@ -15,7 +15,8 @@ import {
   type GrowthAuditField,
   type GrowthAuditFields,
 } from '@/lib/growth-audit';
-import { trackEvent } from '@/lib/track-event';
+import { trackEvent, trackLead } from '@/lib/track-event';
+import { trackGoogleAdsConversion, getGoogleAdsConfig } from '@/lib/google-ads';
 
 declare global {
   interface Window {
@@ -210,6 +211,13 @@ export default function GrowthAuditForm() {
       if (!leadTracked.current) {
         leadTracked.current = true;
         window.fbq?.('track', 'Lead');
+        
+        const adsConfig = getGoogleAdsConfig();
+        if (adsConfig.growthAuditLabel) {
+          trackGoogleAdsConversion(adsConfig.growthAuditLabel);
+        }
+        
+        trackLead({ form: 'growth_audit' });
       }
 
       setSucceeded(true);

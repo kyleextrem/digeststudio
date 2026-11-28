@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-/** Sends a custom event to the existing GA4 tag and Vercel Analytics. */
+/** Sends a custom event to GA4, Vercel Analytics, and optionally Google Ads conversion. */
 export function trackEvent(name: string, params?: EventParams) {
   if (typeof window === 'undefined') return;
 
@@ -20,4 +20,9 @@ export function trackEvent(name: string, params?: EventParams) {
   } catch {
     // Analytics must not block the application.
   }
+}
+
+/** Sends a GA4 lead event. */
+export function trackLead(params?: EventParams) {
+  trackEvent('generate_lead', params);
 }
