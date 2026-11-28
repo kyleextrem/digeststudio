@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import TestimonialQuote from '@/components/TestimonialQuote';
+import CalLink from '@/components/CalLink';
 
 const packages = [
   {
@@ -506,15 +507,13 @@ export default function Services() {
                 who want one team owning the whole picture - not a vendor
                 delivering tasks.
               </p>
-              <a
+              <CalLink
                 href="https://cal.com/digest/digest-studio"
-                target="_blank"
-                rel="noopener noreferrer"
                 className={primaryBtn}
               >
                 Book Strategy Call
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </CalLink>
             </div>
 
             <div className="relative flex flex-col justify-center gap-4 p-8 pt-0 md:p-12 md:pt-0 lg:col-span-6 lg:gap-5 lg:p-14 lg:pl-4 xl:p-16 xl:pl-6">
@@ -561,15 +560,13 @@ export default function Services() {
               project or a long-term partnership.
             </p>
           </div>
-          <a
+          <CalLink
             href="https://cal.com/digest/digest-studio"
-            target="_blank"
-            rel="noopener noreferrer"
             className={`${primaryBtn} shrink-0`}
           >
             Book a Free Strategy Call
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </CalLink>
         </div>
       </section>
     </div>

@@ -5,6 +5,7 @@ import ProofOfWork from '@/components/ProofOfWork';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import Testimonials from '@/components/Testimonials';
 import ContactForm from '@/components/ContactForm';
+import CalLink from '@/components/CalLink';
 import { ArrowRight, Check } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbSchema } from '@/lib/schema';
@@ -59,15 +60,13 @@ export default function Home() {
                 whether Digest Studio is the right fit.
               </p>
 
-              <a
+              <CalLink
                 href="https://cal.com/digest/digest-studio"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] text-white transition-colors duration-300 hover:bg-white hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-accent"
               >
                 Book a free strategy call
                 <ArrowRight className="h-4 w-4 opacity-80" />
-              </a>
+              </CalLink>
 
               <p className="mt-6 text-[14px] text-white/40">
                 Prefer to read first? See the{' '}

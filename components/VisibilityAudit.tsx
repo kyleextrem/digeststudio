@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { trackLead } from '@/lib/track-event';
+import { trackGoogleAdsConversion, getGoogleAdsConfig } from '@/lib/google-ads';
+import CalLink from './CalLink';
 
 const SUBURBS = [
     'Newcastle',
@@ -258,6 +261,14 @@ const VisibilityAudit: React.FC = () => {
                 body: JSON.stringify(payload),
             });
             if (!res.ok) throw new Error('Submission failed');
+            
+            const adsConfig = getGoogleAdsConfig();
+            if (adsConfig.visibilityAuditLabel) {
+                trackGoogleAdsConversion(adsConfig.visibilityAuditLabel);
+            }
+            
+            trackLead({ form: 'visibility_audit', score: totalScore });
+            
             setSubmitted(true);
         } catch {
             setSubmitError('Something went wrong. Please try again.');
@@ -617,15 +628,13 @@ const VisibilityAudit: React.FC = () => {
                                         We&apos;ll be in touch soon. In the meantime, book a free 15-minute strategy
                                         call to talk through your results.
                                     </p>
-                                    <a
+                                    <CalLink
                                         href={BOOKING_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
                                         className="inline-flex items-center gap-3 bg-primary text-white px-10 py-5 rounded-2xl font-bold text-lg uppercase tracking-widest hover:bg-primary/90 transition-all active:scale-[0.98]"
                                     >
                                         Book a Free Strategy Call
                                         <ArrowRight className="w-5 h-5" />
-                                    </a>
+                                    </CalLink>
                                 </div>
                             )}
                         </div>

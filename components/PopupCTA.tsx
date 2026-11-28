@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowRight, X } from 'lucide-react';
+import CalLink from './CalLink';
 
 const STORAGE_KEY = 'ds_popup_last_shown';
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -137,15 +138,13 @@ export default function PopupCTA() {
                         business&apos;s biggest visibility gap is.
                     </p>
 
-                    <a
+                    <CalLink
                         href={BOOKING_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="inline-flex w-full items-center justify-center gap-2 bg-primary text-white px-8 py-5 rounded-2xl text-lg font-bold uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-[0.98]"
                     >
                         Book a Free Strategy Call
                         <ArrowRight className="w-5 h-5" />
-                    </a>
+                    </CalLink>
 
                     <button
                         type="button"
