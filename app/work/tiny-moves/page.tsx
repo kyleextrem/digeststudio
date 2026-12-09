@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, caseStudySchema } from '@/lib/schema';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Tiny Moves - Custom Website Build | Digest Studio',
@@ -22,6 +22,17 @@ const caseBreadcrumb = breadcrumbSchema([
   { name: 'Work', path: '/work' },
   { name: 'Tiny Moves', path: '/work/tiny-moves' },
 ]);
+
+const caseSchema = caseStudySchema({
+  name: 'Tiny Moves - Custom Website Build',
+  description:
+    "How Digest Studio built a bespoke custom website for Tiny Moves, a Newcastle children's music and movement program.",
+  path: '/work/tiny-moves',
+  aboutName: 'Tiny Moves',
+  aboutUrl: 'https://tinymoves.com.au',
+  image: 'https://www.digeststudio.com.au/work/tiny-moves/homepage.png',
+  isInternalBrand: false,
+});
 
 const CAL = 'https://cal.com/digest/digest-studio';
 const SITE_URL = 'https://tinymoves.com.au';
@@ -82,6 +93,10 @@ export default function TinyMovesCaseStudyPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseBreadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseSchema) }}
       />
 
       <nav

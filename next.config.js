@@ -18,6 +18,22 @@ const nextConfig = {
       },
     ],
   },
+  // Apex → www is already configured on Vercel. Keep app URLs on www.
+  // Preserve equity for any historical non-www absolute links emitted by older builds.
+  async redirects() {
+    return [
+      {
+        source: '/services/website-design',
+        destination: '/services/website-development',
+        permanent: true,
+      },
+      {
+        source: '/services/growth-partner',
+        destination: '/packages/growth-partner',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

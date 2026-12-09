@@ -30,7 +30,7 @@ const offer = {
   '@type': 'Offer',
   name: 'The Newcastle Business Growth Audit',
   description,
-  url: 'https://digeststudio.com.au/growth-audit',
+  url: 'https://www.digeststudio.com.au/growth-audit',
   price: '0',
   priceCurrency: 'AUD',
   availability: 'https://schema.org/LimitedAvailability',

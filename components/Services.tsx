@@ -113,6 +113,13 @@ const additional = [
     visual: 'seo' as const,
     href: '/services/advanced-seo' as string | null,
   },
+  {
+    title: 'AI Search Optimisation',
+    description:
+      'AEO and GEO foundations - clearer entity signals, answer-first content and crawler-ready pages.',
+    visual: 'seo' as const,
+    href: '/services/ai-search-optimisation' as string | null,
+  },
 ] as const;
 
 const partnerPillars = [

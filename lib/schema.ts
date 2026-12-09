@@ -1,25 +1,33 @@
-export const SITE_URL = 'https://digeststudio.com.au';
-export const ORG_ID = `${SITE_URL}/#organization`;
-export const LOCAL_BUSINESS_ID = `${SITE_URL}/#localbusiness`;
-export const WEBSITE_ID = `${SITE_URL}/#website`;
-export const FOUNDER_ID = `${SITE_URL}/#founder`;
-export const LOGO_URL = `${SITE_URL}/logo-lightning.png`;
+import {
+  BUSINESS,
+  CORE_SERVICES,
+  DIGEST_MEDIA_SAME_AS,
+  DIGEST_STUDIO_SAME_AS,
+  ENTITY_IDS,
+  FOUNDER,
+  NEWCASTLE_DIGEST,
+  SERVICE_AREA_LABEL,
+  SERVICE_AREAS,
+  SITE_NAME,
+  SITE_URL,
+  TESTIMO,
+  absoluteUrl,
+} from '@/lib/business';
 
-export const AREAS_SERVED = [
-  'Newcastle',
-  'Lake Macquarie',
-  'Port Stephens',
-  'Maitland',
-  'Cessnock',
-] as const;
+export { SITE_URL, ENTITY_IDS };
+export const ORG_ID = ENTITY_IDS.organization;
+export const WEBSITE_ID = ENTITY_IDS.website;
+export const FOUNDER_ID = ENTITY_IDS.founder;
+export const LOGO_URL = absoluteUrl(BUSINESS.logoPath);
 
-export const SAME_AS = [
-  'https://www.linkedin.com/company/digestmediaco/',
-  'https://www.instagram.com/digeststudio_/',
-  'https://www.facebook.com/newcastledigest/',
-] as const;
+/** @deprecated Prefer ORG_ID — kept for existing imports during migration. */
+export const LOCAL_BUSINESS_ID = ORG_ID;
 
-const areaServedPlaces = AREAS_SERVED.map((name) => ({
+export const AREAS_SERVED = SERVICE_AREAS;
+
+export const SAME_AS = DIGEST_STUDIO_SAME_AS;
+
+const areaServedPlaces = SERVICE_AREAS.map((name) => ({
   '@type': 'City' as const,
   name,
   containedInPlace: {
@@ -32,141 +40,213 @@ const areaServedPlaces = AREAS_SERVED.map((name) => ({
   },
 }));
 
+const postalAddress = {
+  '@type': 'PostalAddress' as const,
+  addressLocality: BUSINESS.addressLocality,
+  addressRegion: BUSINESS.addressRegion,
+  addressCountry: BUSINESS.addressCountry,
+};
+
+const contactPoint = {
+  '@type': 'ContactPoint' as const,
+  telephone: BUSINESS.phoneE164,
+  email: BUSINESS.email,
+  contactType: 'customer service',
+  areaServed: 'AU',
+  availableLanguage: ['English'],
+};
+
 export const founderPerson = {
   '@type': 'Person' as const,
   '@id': FOUNDER_ID,
-  name: 'Kyle',
-  jobTitle: 'Founder',
-  url: `${SITE_URL}/about`,
+  name: FOUNDER.name,
+  givenName: FOUNDER.givenName,
+  familyName: FOUNDER.familyName,
+  jobTitle: FOUNDER.jobTitle,
+  url: absoluteUrl(FOUNDER.aboutPath),
+  image: absoluteUrl(FOUNDER.imagePath),
+  description: FOUNDER.description,
   worksFor: { '@id': ORG_ID },
-  description:
-    'Founder of Digest Studio. Built Newcastle Digest and Testimo. Marketing and CRM background. Works directly with clients.',
-  image: `${SITE_URL}/kyle-profile.jpg`,
+  // Topics supported by visible founder experience on the About page.
+  knowsAbout: [
+    'Local marketing',
+    'Content marketing',
+    'CRM',
+    'Website development',
+    'Reputation management',
+    'Local SEO',
+  ],
 };
 
-export const organizationSchema = {
+/**
+ * Overarching Digest Media brand — sibling brands relate here,
+ * not as subsidiaries of Digest Studio.
+ */
+export const digestMediaOrganization = {
   '@type': 'Organization' as const,
-  '@id': ORG_ID,
-  name: 'Digest Studio',
-  legalName: 'Digest Studio',
+  '@id': ENTITY_IDS.digestMedia,
+  name: BUSINESS.parentName,
   url: SITE_URL,
+  sameAs: [...DIGEST_MEDIA_SAME_AS],
+  description:
+    'Digest Media is the overarching business and brand. Digest Studio, Newcastle Digest and Testimo sit within its portfolio as distinct brands.',
+  founder: { '@id': FOUNDER_ID },
+  brand: [
+    { '@id': ORG_ID },
+    { '@id': ENTITY_IDS.newcastleDigest },
+    { '@id': ENTITY_IDS.testimo },
+  ],
+};
+
+export const newcastleDigestOrganization = {
+  '@type': 'Organization' as const,
+  '@id': ENTITY_IDS.newcastleDigest,
+  name: NEWCASTLE_DIGEST.name,
+  url: NEWCASTLE_DIGEST.url,
+  description: NEWCASTLE_DIGEST.description,
+  sameAs: [NEWCASTLE_DIGEST.facebookUrl],
+  founder: { '@id': FOUNDER_ID },
+  parentOrganization: { '@id': ENTITY_IDS.digestMedia },
+};
+
+export const testimoOrganization = {
+  '@type': 'SoftwareApplication' as const,
+  '@id': ENTITY_IDS.testimo,
+  name: TESTIMO.name,
+  url: TESTIMO.url,
+  description: TESTIMO.description,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  creator: { '@id': FOUNDER_ID },
+  brand: { '@id': ENTITY_IDS.digestMedia },
+};
+
+/**
+ * Primary Digest Studio entity.
+ * Single ProfessionalService node (not duplicated as a separate Organization).
+ * Does not claim legal ownership of Newcastle Digest or Testimo.
+ */
+export const organizationSchema = {
+  '@type': 'ProfessionalService' as const,
+  '@id': ORG_ID,
+  name: SITE_NAME,
+  legalName: BUSINESS.legalName,
+  url: SITE_URL,
+  description: BUSINESS.description,
+  image: LOGO_URL,
   logo: {
     '@type': 'ImageObject' as const,
     url: LOGO_URL,
   },
-  image: LOGO_URL,
-  telephone: '+61417668744',
-  email: 'info@digeststudio.com.au',
+  telephone: BUSINESS.phoneE164,
+  email: BUSINESS.email,
+  priceRange: BUSINESS.priceRange,
   founder: { '@id': FOUNDER_ID },
   foundingLocation: {
     '@type': 'Place' as const,
-    name: 'Newcastle, New South Wales, Australia',
+    name: BUSINESS.foundingLocation,
   },
-  address: {
-    '@type': 'PostalAddress' as const,
-    addressLocality: 'Newcastle',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
-  },
-  sameAs: [...SAME_AS],
-  contactPoint: {
-    '@type': 'ContactPoint' as const,
-    telephone: '+61417668744',
-    email: 'info@digeststudio.com.au',
-    contactType: 'customer service',
-    areaServed: 'AU',
-    availableLanguage: ['English'],
+  address: postalAddress,
+  areaServed: areaServedPlaces,
+  contactPoint,
+  sameAs: [...DIGEST_STUDIO_SAME_AS],
+  parentOrganization: { '@id': ENTITY_IDS.digestMedia },
+  knowsAbout: [
+    'Local SEO',
+    'AI search optimisation',
+    'Website development',
+    'Content marketing',
+    'Reputation management',
+    'Local advertising',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog' as const,
+    name: 'Digest Studio services',
+    itemListElement: CORE_SERVICES.map((service) => ({
+      '@type': 'Offer' as const,
+      itemOffered: {
+        '@type': 'Service' as const,
+        name: service.name,
+        description: service.description,
+        url: absoluteUrl(service.href),
+      },
+    })),
   },
 };
 
-export const localBusinessSchema = {
-  '@type': 'ProfessionalService' as const,
-  '@id': LOCAL_BUSINESS_ID,
-  name: 'Digest Studio',
-  url: SITE_URL,
-  image: LOGO_URL,
-  logo: LOGO_URL,
-  telephone: '+61417668744',
-  email: 'info@digeststudio.com.au',
-  priceRange: '$$',
-  description:
-    'Independent marketing studio in Newcastle NSW. Websites, local SEO, reputation management, content marketing, CRM and AI search optimisation.',
-  address: {
-    '@type': 'PostalAddress' as const,
-    addressLocality: 'Newcastle',
-    addressRegion: 'NSW',
-    addressCountry: 'AU',
-  },
-  geo: {
-    '@type': 'GeoCoordinates' as const,
-    latitude: -32.9283,
-    longitude: 151.7817,
-  },
-  areaServed: areaServedPlaces,
-  founder: { '@id': FOUNDER_ID },
-  parentOrganization: { '@id': ORG_ID },
-  sameAs: [...SAME_AS],
-  contactPoint: {
-    '@type': 'ContactPoint' as const,
-    telephone: '+61417668744',
-    email: 'info@digeststudio.com.au',
-    contactType: 'customer service',
-    areaServed: 'AU',
-    availableLanguage: ['English'],
-  },
-};
+/** @deprecated Alias — primary entity is now organizationSchema. */
+export const localBusinessSchema = organizationSchema;
 
 export const websiteSchema = {
   '@type': 'WebSite' as const,
   '@id': WEBSITE_ID,
-  name: 'Digest Studio',
+  name: SITE_NAME,
   url: SITE_URL,
   publisher: { '@id': ORG_ID },
   inLanguage: 'en-AU',
-  description:
-    'Digest Studio - Newcastle marketing studio founded by Kyle. Websites, local SEO, content and reputation for local businesses.',
+  description: BUSINESS.shortDescription,
 };
 
-/** Homepage JSON-LD: Organization, LocalBusiness, WebSite, Person, ContactPoint */
+/** Homepage JSON-LD graph */
 export const homepageGraph = {
   '@context': 'https://schema.org',
   '@graph': [
+    digestMediaOrganization,
     organizationSchema,
-    localBusinessSchema,
+    newcastleDigestOrganization,
+    testimoOrganization,
     websiteSchema,
     founderPerson,
   ],
 };
 
-/** @deprecated Prefer homepageGraph or localBusinessSchema - kept for existing imports */
+/** @deprecated Prefer homepageGraph or organizationSchema */
 export const legacyLocalBusinessSchema = {
   '@context': 'https://schema.org',
-  ...localBusinessSchema,
-  '@type': 'MarketingAgency',
+  ...organizationSchema,
 };
 
-export function serviceSchema(name: string, description: string, path?: string) {
+export function serviceSchema(
+  name: string,
+  description: string,
+  path?: string,
+  options?: {
+    serviceType?: string;
+    price?: string;
+    priceCurrency?: string;
+  },
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
     description,
-    url: path ? `${SITE_URL}${path}` : undefined,
+    serviceType: options?.serviceType ?? name,
+    url: path ? absoluteUrl(path) : undefined,
     provider: {
-      '@type': 'Organization',
+      '@type': 'ProfessionalService',
       '@id': ORG_ID,
-      name: 'Digest Studio',
+      name: SITE_NAME,
+      url: SITE_URL,
     },
-    areaServed: AREAS_SERVED.map((area) => ({
-      '@type': 'City',
-      name: area,
-    })),
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: SERVICE_AREA_LABEL,
+    },
+    ...(options?.price
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: options.price.replace(/[^0-9.]/g, ''),
+            priceCurrency: options.priceCurrency ?? 'AUD',
+            url: path ? absoluteUrl(path) : SITE_URL,
+          },
+        }
+      : {}),
   };
 }
 
-export function breadcrumbSchema(
-  items: { name: string; path: string }[],
-) {
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -174,7 +254,7 @@ export function breadcrumbSchema(
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      item: item.path.startsWith('http') ? item.path : `${SITE_URL}${item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
@@ -190,9 +270,9 @@ export function personAboutSchema() {
       },
       {
         '@type': 'ProfilePage',
-        '@id': `${SITE_URL}/about#webpage`,
-        url: `${SITE_URL}/about`,
-        name: 'About Kyle | Digest Studio',
+        '@id': `${absoluteUrl(FOUNDER.aboutPath)}#webpage`,
+        url: absoluteUrl(FOUNDER.aboutPath),
+        name: `About ${FOUNDER.name} | ${SITE_NAME}`,
         about: { '@id': FOUNDER_ID },
         isPartOf: { '@id': WEBSITE_ID },
         breadcrumb: {
@@ -207,8 +287,8 @@ export function personAboutSchema() {
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'About Kyle',
-              item: `${SITE_URL}/about`,
+              name: `About ${FOUNDER.givenName}`,
+              item: absoluteUrl(FOUNDER.aboutPath),
             },
           ],
         },
@@ -227,23 +307,27 @@ export function articleSchema(input: {
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: input.title,
     description: input.description,
-    url: `${SITE_URL}${input.path}`,
-    mainEntityOfPage: `${SITE_URL}${input.path}`,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': absoluteUrl(input.path),
+    },
     image: input.image ? [input.image] : [LOGO_URL],
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     author: {
       '@type': 'Person',
       '@id': FOUNDER_ID,
-      name: 'Kyle',
+      name: FOUNDER.name,
+      url: absoluteUrl(FOUNDER.aboutPath),
     },
     publisher: {
-      '@type': 'Organization',
+      '@type': 'ProfessionalService',
       '@id': ORG_ID,
-      name: 'Digest Studio',
+      name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
         url: LOGO_URL,
@@ -254,7 +338,7 @@ export function articleSchema(input: {
 }
 
 export function faqPageSchema(
-  faqs: { question: string; answer: string }[],
+  faqs: readonly { question: string; answer: string }[],
   pageUrl: string,
 ) {
   return {
@@ -270,5 +354,35 @@ export function faqPageSchema(
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function caseStudySchema(input: {
+  name: string;
+  description: string;
+  path: string;
+  aboutName: string;
+  aboutUrl?: string;
+  image?: string;
+  datePublished?: string;
+  isInternalBrand?: boolean;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    image: input.image ? [input.image] : [LOGO_URL],
+    datePublished: input.datePublished,
+    author: { '@id': FOUNDER_ID },
+    publisher: { '@id': ORG_ID },
+    about: {
+      '@type': input.isInternalBrand ? 'Organization' : 'LocalBusiness',
+      name: input.aboutName,
+      ...(input.aboutUrl ? { url: input.aboutUrl } : {}),
+    },
+    inLanguage: 'en-AU',
   };
 }

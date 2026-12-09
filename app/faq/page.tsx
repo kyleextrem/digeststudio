@@ -1,47 +1,11 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { FaqAccordionItem } from '@/components/FaqAccordion';
+import { BUSINESS, NEWCASTLE_DIGEST } from '@/lib/business';
 
-const CAL = 'https://cal.com/digest/digest-studio';
-
-function FaqItem({
-  question,
-  children,
-  defaultOpen = false,
-}: {
-  question: string;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) {
-  const [open, setOpen] = useState(defaultOpen);
-
-  return (
-    <div className="border-b border-[#ececec]">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-6 py-6 text-left md:py-7"
-        aria-expanded={open}
-      >
-        <span className="font-heading text-lg font-bold tracking-tight text-accent md:text-xl">
-          {question}
-        </span>
-        {open ? (
-          <Minus className="h-5 w-5 shrink-0 text-primary md:h-6 md:w-6" />
-        ) : (
-          <Plus className="h-5 w-5 shrink-0 text-accent/30 md:h-6 md:w-6" />
-        )}
-      </button>
-      {open && (
-        <div className="pb-6 pr-10 text-[15px] leading-relaxed text-accent/55 md:pb-7 md:text-base [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-primary">
-          {children}
-        </div>
-      )}
-    </div>
-  );
-}
+const CAL = BUSINESS.strategyCallUrl;
 
 const categories = [
   {
@@ -262,8 +226,20 @@ const categories = [
       },
       {
         question: 'How many subscribers does Newcastle Digest have?',
-        answer:
-          'Newcastle Digest has more than 7,500 subscribers, with a strong average open rate.',
+        answer: `Newcastle Digest has ${NEWCASTLE_DIGEST.subscribersPlain} subscribers, with a ${NEWCASTLE_DIGEST.averageOpenRatePlain}.`,
+      },
+      {
+        question: 'Do you offer AI search optimisation?',
+        answer: (
+          <>
+            Yes. Digest Studio offers{' '}
+            <Link href="/services/ai-search-optimisation">
+              AI search optimisation
+            </Link>{' '}
+            covering AEO and GEO foundations alongside traditional SEO. AI
+            recommendations cannot be guaranteed.
+          </>
+        ),
       },
       {
         question: 'Who reads Newcastle Digest?',
@@ -387,13 +363,13 @@ export default function FAQPage() {
               </h2>
               <div className="mt-4 border-t border-[#ececec]">
                 {category.items.map((item, i) => (
-                  <FaqItem
+                  <FaqAccordionItem
                     key={item.question}
                     question={item.question}
                     defaultOpen={category.id === 'working-together' && i === 0}
                   >
                     {item.answer}
-                  </FaqItem>
+                  </FaqAccordionItem>
                 ))}
               </div>
             </div>

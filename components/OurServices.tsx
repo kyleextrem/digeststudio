@@ -7,9 +7,11 @@ import {
     LayoutTemplate,
     MapPin,
     PenSquare,
+    Sparkles,
     Star,
     Newspaper,
 } from 'lucide-react';
+import { NEWCASTLE_DIGEST } from '@/lib/business';
 
 const services = [
     {
@@ -27,6 +29,14 @@ const services = [
         description:
             'Rank where Newcastle customers already look - Google Search and Google Maps.',
         href: '/local-seo-newcastle-nsw',
+    },
+    {
+        icon: Sparkles,
+        title: 'AI Search',
+        outcome: 'Show up in AI answers',
+        description:
+            'Improve clarity for traditional search and AI-powered discovery - without guaranteed recommendations.',
+        href: '/services/ai-search-optimisation',
     },
     {
         icon: PenSquare,
@@ -47,7 +57,7 @@ const services = [
     {
         icon: Newspaper,
         title: 'Local Advertising',
-        outcome: 'Reach 7,500+ locals',
+        outcome: `Reach ${NEWCASTLE_DIGEST.subscribersDisplay} locals`,
         description:
             'Feature your business in Newcastle Digest and campaigns that land in real inboxes.',
         href: '/services/local-advertising',
@@ -99,7 +109,7 @@ export default function OurServices() {
                     <h2 className="ds-h2 mb-5">
                         One marketing system.
                         <br className="hidden sm:block" />
-                        Five ways in.
+                        Six ways in.
                     </h2>
                     <p className="ds-lede max-w-lg">
                         Pick a starting point. We connect the rest - so your website,
@@ -107,21 +117,15 @@ export default function OurServices() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
                     {services.map((service, i) => {
                         const Icon = service.icon;
-                        const isSecondRow = i >= 3;
-                        const colClass = isSecondRow
-                            ? i === 3
-                                ? 'md:col-span-2 md:col-start-2'
-                                : 'md:col-span-2'
-                            : 'md:col-span-2';
 
                         return (
                             <Link
                                 key={service.title}
                                 href={service.href}
-                                className={`group ds-card-interactive ${colClass} flex flex-col p-7 md:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 ${
+                                className={`group ds-card-interactive flex flex-col p-7 md:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 ${
                                     visible
                                         ? 'opacity-100 translate-y-0'
                                         : 'opacity-0 translate-y-6'

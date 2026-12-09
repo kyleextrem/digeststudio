@@ -3,19 +3,19 @@ import { pageMetadata } from '@/lib/seo';
 import { breadcrumbSchema, personAboutSchema } from '@/lib/schema';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'About Kyle',
+  title: 'About Kyle Extrem',
   description:
-    "Hi, I'm Kyle - founder of Digest Studio in Newcastle. I build websites, products and media brands, including Newcastle Digest and Testimo.",
+    'Kyle Extrem is the founder of Digest Studio in Newcastle. He builds websites, products and media brands, including Newcastle Digest and Testimo.',
   path: '/about',
   ogImage: '/kyle-profile.jpg',
-  ogImageAlt: 'Kyle, founder of Digest Studio',
+  ogImageAlt: 'Kyle Extrem, founder of Digest Studio',
 });
 
 const schemas = [
   personAboutSchema(),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'About Kyle', path: '/about' },
+    { name: 'About Kyle Extrem', path: '/about' },
   ]),
 ];
 

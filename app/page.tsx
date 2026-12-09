@@ -12,9 +12,9 @@ import { breadcrumbSchema } from '@/lib/schema';
 import Link from 'next/link';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Be the Newcastle Business Locals Think of First',
+  title: 'Marketing Agency Newcastle NSW | Digest Studio',
   description:
-    'The only Newcastle marketing studio with distribution baked in. Websites, local SEO and content - backed by Newcastle Digest and 7,500+ subscribers.',
+    'Digest Studio is a Newcastle marketing agency specialising in website design, local SEO, AI search optimisation and content, backed by Newcastle Digest.',
   path: '/',
   absoluteTitle: true,
 });

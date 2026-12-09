@@ -7,7 +7,7 @@ import { breadcrumbSchema } from '@/lib/schema';
 export const metadata: Metadata = pageMetadata({
   title: 'Newcastle Digest | Brands We Built',
   description:
-    'How Digest Studio built Newcastle Digest from scratch - brand, website, newsletter, SEO, community and events. 7,300+ subscribers, 60% open rate.',
+    'How Digest Studio built Newcastle Digest from scratch - brand, website, newsletter, SEO, community and events. 7,500+ subscribers, 60% open rate.',
   path: '/brands/newcastle-digest',
   ogImage: '/newcastle-digest.png',
   ogImageAlt: 'Newcastle Digest website',
@@ -24,9 +24,9 @@ const brandBreadcrumb = breadcrumbSchema([
 
 const metrics = [
   {
-    value: '7,300+',
+    value: '7,500+',
     label: 'Subscribers',
-    note: 'An owned audience that opens, clicks and shows up - not rented reach.',
+    note: 'An owned audience that opens, clicks and shows up - not rented reach. Earlier published materials referenced 7,300+ during growth.',
   },
   {
     value: '60%',
@@ -287,7 +287,7 @@ export default function NewcastleDigestBrandPage() {
             for yourself.
           </p>
           <a
-            href="https://newcastledigest.com.au"
+            href="https://www.newcastledigest.com"
             target="_blank"
             rel="noopener noreferrer"
             className="ds-btn-primary"

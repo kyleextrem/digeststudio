@@ -9,6 +9,7 @@ const services = [
     { label: 'Growth Partner', href: '/packages/growth-partner' },
     { label: 'Website Design', href: '/services/website-development' },
     { label: 'Local SEO', href: '/local-seo-newcastle-nsw' },
+    { label: 'AI Search Optimisation', href: '/services/ai-search-optimisation' },
     { label: 'Content Marketing', href: '/services/content-marketing' },
     { label: 'Paid Ads', href: '/services/paid-ads' },
     { label: 'Advanced SEO', href: '/services/advanced-seo' },
@@ -40,12 +41,12 @@ const social = [
         icon: Instagram,
     },
     {
-        label: 'LinkedIn',
+        label: 'LinkedIn (Digest Media)',
         href: 'https://www.linkedin.com/company/digestmediaco/',
         icon: Linkedin,
     },
     {
-        label: 'Facebook',
+        label: 'Facebook (Newcastle Digest)',
         href: 'https://www.facebook.com/newcastledigest/',
         icon: Facebook,
     },

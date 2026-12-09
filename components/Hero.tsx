@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import HeroSystemDiagram from '@/components/HeroSystemDiagram';
+import { BUSINESS, NEWCASTLE_DIGEST } from '@/lib/business';
 
 const proof = [
-  { value: '7,500+', label: 'local subscribers' },
-  { value: '60%', label: 'average open rate' },
+  { value: NEWCASTLE_DIGEST.subscribersDisplay, label: 'local subscribers' },
+  { value: NEWCASTLE_DIGEST.averageOpenRateDisplay, label: 'average open rate' },
   { value: 'Newcastle, NSW', label: '' },
 ] as const;
 
@@ -22,9 +23,12 @@ export default function Hero() {
               <span className="mt-1 block text-primary">With an audience behind it.</span>
             </h1>
 
+            <p className="hero-enter hero-delay-2 mb-5 max-w-md text-base leading-relaxed text-accent/55 md:text-[17px]">
+              {BUSINESS.description}
+            </p>
             <p className="hero-enter hero-delay-2 mb-8 max-w-md text-base leading-relaxed text-accent/55 md:text-[17px]">
-              We build websites, SEO, content and marketing systems for local businesses, then use
-              Newcastle Digest to help put them in front of 7,500+ local subscribers.
+              We build the systems, then use Newcastle Digest to help put offers in
+              front of {NEWCASTLE_DIGEST.subscribersDisplay} local subscribers.
             </p>
 
             <div className="hero-enter hero-delay-3 flex flex-col items-start gap-5">

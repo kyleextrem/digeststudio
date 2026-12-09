@@ -11,7 +11,7 @@ const brands = [
         cta: 'See how Digest was built',
         image: '/newcastle-digest.png',
         imageAlt: 'Newcastle Digest homepage',
-        browserUrl: 'newcastledigest.com.au',
+        browserUrl: 'newcastledigest.com',
         description:
             "Newcastle's largest local newsletter. Built from an empty list into a media brand locals actually open.",
         metrics: [

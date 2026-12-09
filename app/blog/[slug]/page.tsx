@@ -8,6 +8,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 import { SITE_URL } from '@/lib/seo';
+import AuthorByline from '@/components/AuthorByline';
+import { FOUNDER } from '@/lib/business';
 
 export const revalidate = 60;
 
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `${SITE_URL}/og-image.png`;
 
   return {
-    title: `${post.title} | Digest Studio`,
+    title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: `/blog/${slug}`,
@@ -70,6 +72,9 @@ export default async function BlogPostPage({ params }: Props) {
     ? urlFor(post.mainImage).width(1200).url()
     : undefined;
 
+  const dateModified = post._updatedAt || post.publishedAt;
+  const topics: string[] = Array.isArray(post.topics) ? post.topics : [];
+
   const schemas = [
     articleSchema({
       title: post.title,
@@ -77,7 +82,7 @@ export default async function BlogPostPage({ params }: Props) {
       path: `/blog/${slug}`,
       image: imageUrl,
       datePublished: post.publishedAt,
-      dateModified: post.publishedAt,
+      dateModified,
     }),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
@@ -97,14 +102,25 @@ export default async function BlogPostPage({ params }: Props) {
       ))}
       <div className="mx-auto max-w-3xl">
         <header className="mb-12">
-          <div className="mb-6 flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-primary">
-            <span>
-              {new Date(post.publishedAt).toLocaleDateString('en-AU', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-              })}
+          <div className="mb-6 flex flex-wrap items-center gap-3 text-sm font-bold uppercase tracking-widest text-primary">
+            {post.publishedAt && (
+              <span>
+                {new Date(post.publishedAt).toLocaleDateString('en-AU', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
+            )}
+            <span className="text-accent/25" aria-hidden="true">
+              ·
             </span>
+            <Link
+              href={FOUNDER.aboutPath}
+              className="normal-case tracking-normal text-accent/55 hover:text-primary"
+            >
+              {FOUNDER.name}
+            </Link>
           </div>
           <h1 className="mb-8 font-heading text-4xl font-bold leading-tight text-accent md:text-6xl">
             {post.title}
@@ -126,11 +142,28 @@ export default async function BlogPostPage({ params }: Props) {
               {post.excerpt}
             </p>
           )}
+          {topics.length > 0 && (
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {topics.map((topic) => (
+                <li
+                  key={topic}
+                  className="rounded-full border border-[#ececec] px-3 py-1 text-[12px] font-medium text-accent/50"
+                >
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          )}
         </header>
 
         <div className="prose prose-lg max-w-none">
           <PortableText value={post.body} />
         </div>
+
+        <AuthorByline
+          publishedAt={post.publishedAt}
+          modifiedAt={dateModified}
+        />
 
         <p className="mt-12 text-[15px] text-accent/50">
           Related:{' '}
@@ -138,12 +171,23 @@ export default async function BlogPostPage({ params }: Props) {
             Packages
           </Link>
           {' · '}
+          <Link
+            href="/services/ai-search-optimisation"
+            className="underline underline-offset-4 hover:text-primary"
+          >
+            AI Search Optimisation
+          </Link>
+          {' · '}
+          <Link href="/local-seo-newcastle-nsw" className="underline underline-offset-4 hover:text-primary">
+            Local SEO
+          </Link>
+          {' · '}
           <Link href="/faq" className="underline underline-offset-4 hover:text-primary">
             FAQ
           </Link>
           {' · '}
           <Link href="/about" className="underline underline-offset-4 hover:text-primary">
-            About Kyle
+            About {FOUNDER.givenName}
           </Link>
         </p>
 

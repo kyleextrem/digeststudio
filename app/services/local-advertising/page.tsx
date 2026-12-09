@@ -73,9 +73,9 @@ export default function LocalAdvertisingPage() {
               <span className="text-primary italic">where they already look.</span>
             </h1>
             <p className="mb-12 max-w-2xl text-xl leading-relaxed text-white/60">
-              Reach thousands of locals through our owned media, Newcastle Digest
-              newsletter and strategic local campaigns - distribution most agencies
-              simply don&apos;t have.
+              Local advertising through Digest Studio means placing your offer in
+              front of Newcastle Digest readers and supporting campaigns that use
+              owned media rather than rented attention alone.
             </p>
             <Link
               href="/#contact"
@@ -88,24 +88,47 @@ export default function LocalAdvertisingPage() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-10 text-lg leading-relaxed text-accent/55">
-            Full service page coming soon. Learn more about our distribution in the{' '}
+      <section className="bg-white px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-4 font-heading text-2xl font-bold tracking-tight text-accent md:text-3xl">
+            What does local advertising involve at Digest Studio?
+          </h2>
+          <p className="mb-5 text-[15px] leading-relaxed text-accent/55 md:text-base">
+            Local advertising here centres on Newcastle Digest placements and related
+            owned-media campaigns. The aim is to put a clear offer in front of local
+            readers who already open the Digest, then connect that attention back to a
+            useful website, search presence and follow-up process.
+          </p>
+          <p className="mb-8 text-[15px] leading-relaxed text-accent/55 md:text-base">
+            It is available through packages such as{' '}
             <Link
-              href="/brands/newcastle-digest"
-              className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
+              href="/packages/visibility-boost"
+              className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
             >
-              Newcastle Digest
+              Visibility Boost
+            </Link>
+            ,{' '}
+            <Link
+              href="/packages/local-launch-pack"
+              className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
+            >
+              Local Launch Pack
             </Link>{' '}
-            case study, see{' '}
+            and{' '}
             <Link
               href="/packages/growth-partner"
               className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
             >
               Growth Partner
             </Link>
-            , or check the{' '}
+            . Learn more in the{' '}
+            <Link
+              href="/brands/newcastle-digest"
+              className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
+            >
+              Newcastle Digest
+            </Link>{' '}
+            brand story or the{' '}
             <Link
               href="/faq#newcastle-digest"
               className="font-semibold text-accent underline underline-offset-4 hover:text-primary"

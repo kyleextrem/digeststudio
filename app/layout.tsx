@@ -9,6 +9,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import Script from 'next/script';
 import { homepageGraph } from '@/lib/schema';
 import { pageMetadata } from '@/lib/seo';
+import { SITE_URL } from '@/lib/business';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,17 +25,16 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const homeMeta = pageMetadata({
-  title: 'Be the Newcastle Business Locals Think of First',
-  description:
-    "Newcastle's local marketing studio. Websites, local SEO and content - backed by Newcastle Digest and 7,500+ subscribers.",
+  title: 'Marketing Agency Newcastle NSW | Digest Studio',
+  description: `Digest Studio is a Newcastle marketing agency specialising in website design, local SEO, AI search optimisation and content, backed by Newcastle Digest.`,
   path: '/',
   absoluteTitle: true,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://digeststudio.com.au'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Digest Studio | Newcastle Marketing Studio',
+    default: 'Marketing Agency Newcastle NSW | Digest Studio',
     template: '%s | Digest Studio',
   },
   description: homeMeta.description,

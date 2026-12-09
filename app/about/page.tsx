@@ -104,7 +104,7 @@ export default function AboutPage() {
               <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-[#ececec] bg-[#f4f4f5] sm:max-w-[280px] lg:mx-0 lg:ml-auto lg:max-w-[300px]">
                 <Image
                   src="/kyle-profile.jpg"
-                  alt="Kyle, founder of Digest Studio, standing outdoors"
+                  alt="Kyle Extrem, founder of Digest Studio, standing outdoors"
                   width={1600}
                   height={2000}
                   priority
@@ -122,7 +122,7 @@ export default function AboutPage() {
         <div className="ds-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:col-span-4">
-              <span className="ds-eyebrow">Meet Kyle</span>
+              <span className="ds-eyebrow">Meet Kyle Extrem</span>
               <h2 className="ds-h2 max-w-sm">Why Digest Studio exists.</h2>
             </Reveal>
             <Reveal className="lg:col-span-8" delay={80}>

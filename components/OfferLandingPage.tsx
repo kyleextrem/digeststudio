@@ -1,12 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
   ChevronRight,
-  Minus,
-  Plus,
 } from 'lucide-react';
 import {
   visibilityBoost,
@@ -18,7 +15,9 @@ import {
   advancedSeo,
   type OfferPageData,
 } from '@/lib/offers';
-import { serviceSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from '@/lib/schema';
+import { SITE_URL } from '@/lib/business';
+import { OfferFaqItem } from '@/components/FaqAccordion';
 import TestimonialQuote, {
   testimonialContextForOffer,
 } from '@/components/TestimonialQuote';
@@ -35,65 +34,20 @@ const offersById: Record<string, OfferPageData> = {
 
 const CAL = 'https://cal.com/digest/digest-studio';
 
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-[#ececec]">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left"
-        aria-expanded={open}
-      >
-        <span className="font-heading text-base font-semibold tracking-tight text-accent md:text-lg">
-          {question}
-        </span>
-        {open ? (
-          <Minus className="h-5 w-5 shrink-0 text-primary" />
-        ) : (
-          <Plus className="h-5 w-5 shrink-0 text-accent/30" />
-        )}
-      </button>
-      {open && (
-        <p className="pb-5 pr-8 text-[15px] leading-relaxed text-accent/55">
-          {answer}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export default function OfferLandingPage({ offerId }: { offerId: string }) {
   const data = offersById[offerId];
   if (!data) return null;
 
   const schema = serviceSchema(data.name, data.metaDescription, data.path);
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: 'https://digeststudio.com.au/',
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: data.breadcrumbParent.label,
-        item: `https://digeststudio.com.au${data.breadcrumbParent.href}`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: data.name,
-        item: `https://digeststudio.com.au${data.path}`,
-      },
-    ],
-  };
+  const crumbs = breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: data.breadcrumbParent.label, path: data.breadcrumbParent.href },
+    { name: data.name, path: data.path },
+  ]);
+  const faqSchema = faqPageSchema(
+    data.faqs,
+    `${SITE_URL}${data.path}`,
+  );
 
   return (
     <div className="bg-white pt-16 md:pt-20">
@@ -103,7 +57,11 @@ export default function OfferLandingPage({ offerId }: { offerId: string }) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* Breadcrumbs */}
@@ -410,7 +368,7 @@ export default function OfferLandingPage({ offerId }: { offerId: string }) {
           </div>
           <div>
             {data.faqs.map((faq) => (
-              <FaqItem
+              <OfferFaqItem
                 key={faq.question}
                 question={faq.question}
                 answer={faq.answer}

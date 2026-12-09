@@ -3,9 +3,9 @@ import { pageMetadata } from '@/lib/seo';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Our Solutions | Packages for Newcastle Businesses',
+  title: 'Marketing Services & Packages Newcastle',
   description:
-    'Visibility Boost, Local Launch Pack and Growth Partner - clear packages for websites, local SEO, content and Newcastle Digest distribution.',
+    'Visibility Boost, Local Launch Pack and Growth Partner - packages for websites, local SEO, AI search optimisation, content and Newcastle Digest distribution.',
   path: '/services',
 });
 

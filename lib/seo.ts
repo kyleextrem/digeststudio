@@ -1,8 +1,13 @@
 import type { Metadata } from 'next';
+import {
+  BUSINESS,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+} from '@/lib/business';
 
-export const SITE_URL = 'https://digeststudio.com.au';
-export const SITE_NAME = 'Digest Studio';
-export const DEFAULT_OG_IMAGE = '/og-image.png';
+export { SITE_URL, SITE_NAME };
+export const DEFAULT_OG_IMAGE = BUSINESS.ogImagePath;
 export const DEFAULT_OG_ALT = 'Digest Studio - Newcastle marketing studio';
 
 type PageMetaInput = {
@@ -32,7 +37,7 @@ export function pageMetadata({
   noIndex = false,
   absoluteTitle = false,
 }: PageMetaInput): Metadata {
-  const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
+  const url = absoluteUrl(path);
   const socialTitle =
     ogTitle ?? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`);
   const socialDescription = ogDescription ?? description;
@@ -41,7 +46,7 @@ export function pageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: path,
+      canonical: path === '/' ? SITE_URL : path,
     },
     openGraph: {
       title: socialTitle,

@@ -120,6 +120,32 @@ export default function LocalSeoNewcastlePage() {
                 </div>
             </section>
 
+            <section className="py-16 px-6 border-b border-accent/5">
+                <div className="max-w-3xl mx-auto">
+                    <h2 className="text-2xl md:text-3xl font-heading font-bold text-accent mb-4">
+                        What does local SEO involve?
+                    </h2>
+                    <p className="text-lg text-accent/70 leading-relaxed mb-4">
+                        Local SEO helps a Newcastle business appear in Google Search and Maps when
+                        nearby customers look for the service you provide. At Digest Studio it usually
+                        covers Google Business Profile optimisation, consistent citations, useful
+                        geo-targeted content and review generation.
+                    </p>
+                    <p className="text-lg text-accent/70 leading-relaxed">
+                        It complements{' '}
+                        <Link href="/services/ai-search-optimisation" className="text-primary font-semibold underline underline-offset-4 hover:no-underline">
+                            AI search optimisation
+                        </Link>{' '}
+                        and{' '}
+                        <Link href="/services/advanced-seo" className="text-primary font-semibold underline underline-offset-4 hover:no-underline">
+                            advanced SEO
+                        </Link>
+                        , rather than replacing them. Local SEO remains the foundation for map-pack
+                        and nearby search visibility.
+                    </p>
+                </div>
+            </section>
+
             {/* What Local SEO Actually Involves */}
             <section className="py-24 px-6 bg-accent/5">
                 <div className="max-w-7xl mx-auto">
@@ -257,6 +283,10 @@ export default function LocalSeoNewcastlePage() {
                     <div className="mt-12 flex flex-wrap justify-center gap-6 text-sm font-bold uppercase tracking-widest">
                         <Link href="/services" className="text-accent/50 hover:text-primary transition-colors">
                             ← All Services
+                        </Link>
+                        <span className="text-accent/20">|</span>
+                        <Link href="/services/ai-search-optimisation" className="text-accent/50 hover:text-primary transition-colors">
+                            AI Search Optimisation
                         </Link>
                         <span className="text-accent/20">|</span>
                         <Link href="/visibility-audit" className="text-accent/50 hover:text-primary transition-colors">

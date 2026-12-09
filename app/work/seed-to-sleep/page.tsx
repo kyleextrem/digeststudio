@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbSchema } from '@/lib/schema';
+import { breadcrumbSchema, caseStudySchema } from '@/lib/schema';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Seed to Sleep - Website Rebuild | Digest Studio',
@@ -22,6 +22,17 @@ const caseBreadcrumb = breadcrumbSchema([
   { name: 'Work', path: '/work' },
   { name: 'Seed to Sleep', path: '/work/seed-to-sleep' },
 ]);
+
+const caseSchema = caseStudySchema({
+  name: 'Seed to Sleep - Website Rebuild',
+  description:
+    'How Digest Studio rebuilt the website for Seed to Sleep, a Newcastle sleep consultancy, with clearer packages, secure guide downloads and online payments.',
+  path: '/work/seed-to-sleep',
+  aboutName: 'Seed to Sleep',
+  aboutUrl: 'https://seedtosleep.com.au/',
+  image: 'https://www.digeststudio.com.au/work/seed-to-sleep/homepage.jpg',
+  isInternalBrand: false,
+});
 
 const CAL = 'https://cal.com/digest/digest-studio';
 const SITE_URL = 'https://seedtosleep.com.au/';
@@ -170,6 +181,10 @@ export default function SeedToSleepCaseStudyPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseBreadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(caseSchema) }}
       />
 
       <nav

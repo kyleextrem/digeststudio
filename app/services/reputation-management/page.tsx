@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
+import { BUSINESS } from '@/lib/business';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Reputation Management Newcastle',
@@ -67,35 +68,73 @@ export default function ReputationManagementPage() {
             Reputation management for Newcastle businesses.
           </h1>
           <p className="mb-6 text-[15px] leading-relaxed text-accent/55 md:text-base">
-            Collect Google reviews, testimonials and referrals after every
-            completed job - powered by{' '}
+            Digest Studio helps Newcastle businesses collect Google reviews,
+            testimonials and related customer feedback after completed jobs -
+            primarily through{' '}
             <Link
               href="/brands/testimo"
               className="font-semibold text-primary underline underline-offset-4 hover:no-underline"
             >
               Testimo
             </Link>
-            , built in-house by Digest Studio.
+            , a product built in-house.
           </p>
-          <p className="mb-10 text-[15px] leading-relaxed text-accent/55 md:text-base">
-            Included with{' '}
+
+          <h2 className="mb-3 mt-10 font-heading text-xl font-bold tracking-tight text-accent md:text-2xl">
+            Who is it suitable for?
+          </h2>
+          <p className="mb-6 text-[15px] leading-relaxed text-accent/55 md:text-base">
+            Local service businesses, trades, health and wellness providers and
+            professional services that rely on trust signals before a customer
+            enquires. It pairs naturally with{' '}
             <Link
-              href="/packages/growth-partner"
+              href="/local-seo-newcastle-nsw"
               className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
             >
-              Growth Partner
-            </Link>
-            . See also the{' '}
+              local SEO
+            </Link>{' '}
+            because reviews support both Maps visibility and buyer confidence.
+          </p>
+
+          <h2 className="mb-3 mt-10 font-heading text-xl font-bold tracking-tight text-accent md:text-2xl">
+            What Digest Studio delivers
+          </h2>
+          <ul className="mb-6 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-accent/55">
+            <li>Review request flows via Testimo after completed jobs</li>
+            <li>Collection of Google reviews, testimonials and related assets</li>
+            <li>Practical setup guidance so the process fits how the business already works</li>
+            <li>
+              Inclusion with{' '}
+              <Link
+                href="/packages/growth-partner"
+                className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
+              >
+                Growth Partner
+              </Link>{' '}
+              where appropriate
+            </li>
+          </ul>
+
+          <p className="mb-10 text-[15px] leading-relaxed text-accent/55 md:text-base">
+            See also the{' '}
             <Link
               href="/faq#reputation"
               className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
             >
               reputation FAQ
+            </Link>{' '}
+            and{' '}
+            <Link
+              href="/services/ai-search-optimisation"
+              className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
+            >
+              AI search optimisation
             </Link>
-            .
+            , where accurate reviews and citations support clearer business
+            recognition.
           </p>
           <a
-            href="https://cal.com/digest/digest-studio"
+            href={BUSINESS.strategyCallUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="ds-btn-primary"

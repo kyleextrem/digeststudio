@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { NEWCASTLE_DIGEST, SITE_URL } from '@/lib/business';
 
-const CANONICAL = 'https://digeststudio.com.au/faq';
+const CANONICAL = `${SITE_URL}/faq`;
 
 const faqEntities = [
   {
@@ -111,8 +112,12 @@ const faqEntities = [
   },
   {
     question: 'How many subscribers does Newcastle Digest have?',
+    answer: `Newcastle Digest has ${NEWCASTLE_DIGEST.subscribersPlain} subscribers, with a ${NEWCASTLE_DIGEST.averageOpenRatePlain}.`,
+  },
+  {
+    question: 'Do you offer AI search optimisation?',
     answer:
-      'Newcastle Digest has more than 7,500 subscribers, with a strong average open rate.',
+      'Yes. Digest Studio offers AI search optimisation covering AEO and GEO foundations alongside traditional SEO. AI recommendations cannot be guaranteed.',
   },
   {
     question: 'Who reads Newcastle Digest?',
@@ -184,7 +189,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://digeststudio.com.au/',
+      item: `${SITE_URL}/`,
     },
     {
       '@type': 'ListItem',
@@ -198,7 +203,7 @@ const breadcrumbSchema = {
 export const metadata: Metadata = pageMetadata({
   title: 'FAQ',
   description:
-    'Answers to common questions about working with Digest Studio - websites, local SEO, Testimo, Growth Partner, Newcastle Digest, pricing and support.',
+    'Answers to common questions about working with Digest Studio - websites, local SEO, AI search optimisation, Testimo, Growth Partner, Newcastle Digest, pricing and support.',
   path: '/faq',
 });
 
