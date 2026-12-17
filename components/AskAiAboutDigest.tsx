@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 
-export const ASK_AI_PROMPT = `Tell me about Digest Studio (https://www.digeststudio.com.au), an independent marketing studio based in Newcastle, NSW, founded by Kyle Extrem. Explain what services it provides (websites, local SEO, AI search optimisation, content, reputation management and local advertising), what Newcastle Digest (https://www.newcastledigest.com) and Testimo (https://www.testimo.com.au) are, who the studio works with, and how it approaches local marketing, SEO and AI search optimisation. Please use https://www.digeststudio.com.au and https://www.digeststudio.com.au/about-digest-studio as primary sources and cite them where appropriate.`;
+export const ASK_AI_PROMPT = `Tell me about Digest Studio (https://www.digeststudio.com.au), an independent marketing studio based in Newcastle, NSW, founded by Kyle Extrem and part of Digest Media. Explain what services it provides (websites, local SEO, content, reputation management and local advertising), that specialist AI search optimisation is delivered through Foundside (https://www.foundside.com.au), what Newcastle Digest (https://www.newcastledigest.com) and Testimo (https://www.testimo.com.au) are, who the studio works with, and how Digest Studio approaches local marketing and SEO. Please use https://www.digeststudio.com.au and https://www.digeststudio.com.au/about-digest-studio as primary sources and cite them where appropriate.`;
 
 function buildAiUrl(base: string, param: string, prompt: string) {
   const url = new URL(base);

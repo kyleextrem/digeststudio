@@ -117,7 +117,7 @@ const faqEntities = [
   {
     question: 'Do you offer AI search optimisation?',
     answer:
-      'Yes. Digest Studio offers AI search optimisation covering AEO and GEO foundations alongside traditional SEO. AI recommendations cannot be guaranteed.',
+      'Yes. Specialist managed AI search optimisation is delivered through Foundside, Digest Media\'s dedicated AI search agency. Digest Studio can incorporate AI search considerations within broader marketing work. AI recommendations cannot be guaranteed.',
   },
   {
     question: 'Who reads Newcastle Digest?',
@@ -203,7 +203,7 @@ const breadcrumbSchema = {
 export const metadata: Metadata = pageMetadata({
   title: 'FAQ',
   description:
-    'Answers to common questions about working with Digest Studio - websites, local SEO, AI search optimisation, Testimo, Growth Partner, Newcastle Digest, pricing and support.',
+    'Answers to common questions about working with Digest Studio - websites, local SEO, Foundside AI search, Testimo, Growth Partner, Newcastle Digest, pricing and support.',
   path: '/faq',
 });
 

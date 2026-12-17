@@ -5,6 +5,7 @@ import {
   BUSINESS,
   CORE_SERVICES,
   FOUNDER,
+  FOUNDSIDE,
   NEWCASTLE_DIGEST,
   PACKAGES,
   SERVICE_AREAS,
@@ -16,6 +17,7 @@ import { ENTITY_IDS } from '@/lib/business';
 import {
   digestMediaOrganization,
   founderPerson,
+  foundsideOrganization,
   newcastleDigestOrganization,
   organizationSchema,
   testimoOrganization,
@@ -24,29 +26,29 @@ import {
 
 const CANONICAL = absoluteUrl('/about-digest-studio');
 const PAGE_ID = `${CANONICAL}#webpage`;
-const LAST_UPDATED = '9 December 2026';
+const LAST_UPDATED = '17 December 2026';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Digest Studio | Newcastle NSW Marketing Studio',
   description:
-    'Digest Studio is an independent marketing studio in Newcastle NSW, founded by Kyle Extrem. Reference information on services, Newcastle Digest, Testimo, AI search optimisation and how to work with us.',
+    'Digest Studio is an independent marketing studio in Newcastle NSW, founded by Kyle Extrem. Reference information on services, Foundside, Newcastle Digest, Testimo and how to work with us.',
   path: '/about-digest-studio',
   absoluteTitle: true,
 });
 
 const differences = [
   'Digest Studio is built around businesses the founder operates himself, including Newcastle Digest and Testimo.',
-  'Digest Media is the overarching brand. Digest Studio, Newcastle Digest and Testimo sit within its portfolio as distinct brands.',
-  'Kyle Extrem founded Digest Studio, Newcastle Digest and Testimo, and clients work with him directly.',
+  'Digest Media is the overarching brand. Digest Studio, Foundside, Newcastle Digest and Testimo sit within its portfolio as distinct brands.',
+  'Kyle Extrem founded Digest Studio, Foundside, Newcastle Digest and Testimo, and clients work with him directly.',
   'Work is focused on Newcastle NSW and nearby areas, with day-to-day familiarity of the local market.',
-  'AI search optimisation is treated as a practical extension of clear content, entity consistency and traditional SEO - not as guaranteed AI recommendations.',
+  'Specialist AI search optimisation is delivered through Foundside. Digest Studio remains the broader digital marketing business.',
 ] as const;
 
 const faqs = [
   {
     question: 'What is Digest Studio?',
     answer:
-      'Digest Studio is an independent marketing studio based in Newcastle, New South Wales. It helps businesses with websites, local SEO, AI search optimisation, reputation management, content marketing, CRM and related work.',
+      'Digest Studio is an independent marketing studio based in Newcastle, New South Wales. It helps businesses with websites, local SEO, reputation management, content marketing, CRM and related work. Specialist AI search optimisation is delivered through Foundside.',
   },
   {
     question: 'Who founded Digest Studio?',
@@ -54,7 +56,7 @@ const faqs = [
   },
   {
     question: `Who is ${FOUNDER.name}?`,
-    answer: `${FOUNDER.name} is the founder of Digest Studio. He also built Newcastle Digest and Testimo, and has a background in marketing and CRM.`,
+    answer: `${FOUNDER.name} is the founder of Digest Studio. He also built Foundside, Newcastle Digest and Testimo, and has a background in marketing and CRM.`,
   },
   {
     question: 'Where is Digest Studio based?',
@@ -68,12 +70,16 @@ const faqs = [
   {
     question: 'What services does Digest Studio offer?',
     answer:
-      'Core services include website development, local SEO, AI search optimisation, advanced SEO, content marketing, reputation management, paid advertising and local advertising through Newcastle Digest.',
+      'Core services include website development, local SEO, advanced SEO, content marketing, reputation management, paid advertising and local advertising through Newcastle Digest. Specialist AI search optimisation is delivered through Foundside.',
   },
   {
     question: 'How does Digest Studio approach SEO and AI search optimisation?',
     answer:
-      'Digest Studio combines traditional local SEO foundations with clearer business identity, answer-first content and technical accessibility so search engines and AI systems can interpret a business accurately. AI recommendations cannot be guaranteed.',
+      'Digest Studio focuses on traditional local SEO, websites and broader marketing foundations. Specialist managed AI search optimisation is delivered through Foundside. Digest Studio can still incorporate AI search considerations within wider marketing engagements. AI recommendations cannot be guaranteed.',
+  },
+  {
+    question: 'What is Foundside?',
+    answer: `${FOUNDSIDE.description} Visit ${FOUNDSIDE.url.replace('https://', '')}.`,
   },
   {
     question: 'What is Newcastle Digest?',
@@ -86,7 +92,7 @@ const faqs = [
   {
     question: 'How is Digest Studio related to Digest Media?',
     answer:
-      'Digest Media is the overarching business and brand. Digest Studio is the marketing studio, Newcastle Digest is the local media publication, and Testimo is the software product. They are related brands under Digest Media, not separate unrelated companies, but they remain distinct entities.',
+      'Digest Media is the overarching business and brand. Digest Studio is the marketing studio, Foundside is the specialist AI search agency, Newcastle Digest is the local media publication, and Testimo is the software product. They are related brands under Digest Media, not separate unrelated companies, but they remain distinct entities.',
   },
   {
     question: 'What packages does Digest Studio offer?',
@@ -94,7 +100,7 @@ const faqs = [
   },
   {
     question: 'How can I contact Digest Studio?',
-    answer: `You can book a strategy call via Cal.com (${BUSINESS.strategyCallUrl.replace('https://', '')}), use the contact form on ${SITE_URL.replace('https://', '')}, email ${BUSINESS.email}, or call ${BUSINESS.phoneDisplay}.`,
+    answer: `You can book a strategy call via Cal.com (${BUSINESS.strategyCallUrl.replace('https://', '')}), use the contact form on ${SITE_URL.replace('https://', '')}, email ${BUSINESS.email}, or call ${BUSINESS.phoneDisplay}. For managed AI search, contact Foundside at ${FOUNDSIDE.url.replace('https://', '')}.`,
   },
 ] as const;
 
@@ -103,6 +109,7 @@ const jsonLd = {
   '@graph': [
     digestMediaOrganization,
     organizationSchema,
+    foundsideOrganization,
     newcastleDigestOrganization,
     testimoOrganization,
     {
@@ -119,7 +126,7 @@ const jsonLd = {
         'Canonical reference page describing Digest Studio, its founder, services, related brands and frequently asked questions.',
       isPartOf: { '@id': ENTITY_IDS.website },
       about: { '@id': ENTITY_IDS.organization },
-      dateModified: '2026-12-09',
+      dateModified: '2026-12-17',
       breadcrumb: { '@id': `${CANONICAL}#breadcrumb` },
       inLanguage: 'en-AU',
     },
@@ -147,7 +154,12 @@ const jsonLd = {
       name: service.name,
       description: service.description,
       url: absoluteUrl(service.href),
-      provider: { '@id': ENTITY_IDS.organization },
+      provider: {
+        '@id':
+          service.href === '/services/ai-search-optimisation'
+            ? ENTITY_IDS.foundside
+            : ENTITY_IDS.organization,
+      },
       areaServed: {
         '@type': 'AdministrativeArea',
         name: 'Newcastle and Hunter Region, New South Wales, Australia',
@@ -296,11 +308,12 @@ export default function AboutDigestStudioPage() {
               Approach to SEO and AI search optimisation
             </h2>
             <p className="mb-4 text-[15px] leading-relaxed text-accent/60 md:text-base">
-              Digest Studio treats traditional SEO and AI search optimisation as
-              complementary. Local SEO improves visibility in Google Search and
-              Maps. AI search optimisation improves the clarity, structure and
-              credibility of business information so answer engines and generative
-              systems can interpret it accurately.
+              Digest Studio focuses on traditional SEO, local search, websites and
+              broader marketing foundations. Specialist managed AI search
+              optimisation is delivered through Foundside. The two approaches are
+              complementary: Local SEO improves visibility in Google Search and Maps,
+              while Foundside improves clarity for answer engines and generative
+              systems.
             </p>
             <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
               See{' '}
@@ -322,7 +335,7 @@ export default function AboutDigestStudioPage() {
                 href="/services/ai-search-optimisation"
                 className="text-accent underline underline-offset-4 hover:text-primary"
               >
-                AI Search Optimisation
+                AI Search Optimisation through Foundside
               </Link>
               . AI recommendations and citations cannot be guaranteed.
             </p>
@@ -333,8 +346,14 @@ export default function AboutDigestStudioPage() {
               id="related-heading"
               className="mb-4 font-heading text-2xl font-bold tracking-tight text-accent md:text-[1.75rem]"
             >
-              Relationship with Newcastle Digest and Testimo
+              Relationship with Foundside, Newcastle Digest and Testimo
             </h2>
+            <p className="mb-4 text-[15px] leading-relaxed text-accent/60 md:text-base">
+              Foundside ({FOUNDSIDE.url.replace('https://', '')}) is Digest
+              Media&apos;s dedicated specialist AI search optimisation agency. Dedicated
+              AI search engagements are directed there. Digest Studio remains the
+              broader digital marketing business.
+            </p>
             <p className="mb-4 text-[15px] leading-relaxed text-accent/60 md:text-base">
               Newcastle Digest ({NEWCASTLE_DIGEST.url.replace('https://', '')}) is
               a separate media brand within Digest Media. It currently reaches{' '}
@@ -344,7 +363,7 @@ export default function AboutDigestStudioPage() {
             <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
               Testimo ({TESTIMO.url.replace('https://', '')}) is a separate software
               product within Digest Media, created by {FOUNDER.name}. Digest Studio
-              uses Testimo in client reputation work where appropriate. Both brands
+              uses Testimo in client reputation work where appropriate. These brands
               remain distinct from Digest Studio&apos;s marketing services while
               sharing the same overarching Digest Media brand group.
             </p>

@@ -134,7 +134,7 @@ export default function LocalSeoNewcastlePage() {
                     <p className="text-lg text-accent/70 leading-relaxed">
                         It complements{' '}
                         <Link href="/services/ai-search-optimisation" className="text-primary font-semibold underline underline-offset-4 hover:no-underline">
-                            AI search optimisation
+                            AI search optimisation through Foundside
                         </Link>{' '}
                         and{' '}
                         <Link href="/services/advanced-seo" className="text-primary font-semibold underline underline-offset-4 hover:no-underline">

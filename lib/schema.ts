@@ -5,6 +5,7 @@ import {
   DIGEST_STUDIO_SAME_AS,
   ENTITY_IDS,
   FOUNDER,
+  FOUNDSIDE,
   NEWCASTLE_DIGEST,
   SERVICE_AREA_LABEL,
   SERVICE_AREAS,
@@ -89,10 +90,11 @@ export const digestMediaOrganization = {
   url: SITE_URL,
   sameAs: [...DIGEST_MEDIA_SAME_AS],
   description:
-    'Digest Media is the overarching business and brand. Digest Studio, Newcastle Digest and Testimo sit within its portfolio as distinct brands.',
+    'Digest Media is the overarching business and brand. Digest Studio, Foundside, Newcastle Digest and Testimo sit within its portfolio as distinct brands.',
   founder: { '@id': FOUNDER_ID },
   brand: [
     { '@id': ORG_ID },
+    { '@id': ENTITY_IDS.foundside },
     { '@id': ENTITY_IDS.newcastleDigest },
     { '@id': ENTITY_IDS.testimo },
   ],
@@ -118,6 +120,18 @@ export const testimoOrganization = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   creator: { '@id': FOUNDER_ID },
+  brand: { '@id': ENTITY_IDS.digestMedia },
+};
+
+/** Specialist AI search brand within Digest Media (operates at foundside.com.au). */
+export const foundsideOrganization = {
+  '@type': 'Organization' as const,
+  '@id': ENTITY_IDS.foundside,
+  name: FOUNDSIDE.name,
+  url: FOUNDSIDE.url,
+  description: FOUNDSIDE.description,
+  founder: { '@id': FOUNDER_ID },
+  parentOrganization: { '@id': ENTITY_IDS.digestMedia },
   brand: { '@id': ENTITY_IDS.digestMedia },
 };
 
@@ -153,11 +167,11 @@ export const organizationSchema = {
   parentOrganization: { '@id': ENTITY_IDS.digestMedia },
   knowsAbout: [
     'Local SEO',
-    'AI search optimisation',
     'Website development',
     'Content marketing',
     'Reputation management',
     'Local advertising',
+    'Digital marketing strategy',
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog' as const,
@@ -193,6 +207,7 @@ export const homepageGraph = {
   '@graph': [
     digestMediaOrganization,
     organizationSchema,
+    foundsideOrganization,
     newcastleDigestOrganization,
     testimoOrganization,
     websiteSchema,
@@ -214,8 +229,22 @@ export function serviceSchema(
     serviceType?: string;
     price?: string;
     priceCurrency?: string;
+    /** Defaults to Digest Studio. Use for sibling brands when they are the true provider. */
+    provider?: {
+      '@type': string;
+      '@id': string;
+      name: string;
+      url: string;
+    };
   },
 ) {
+  const provider = options?.provider ?? {
+    '@type': 'ProfessionalService',
+    '@id': ORG_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -223,12 +252,7 @@ export function serviceSchema(
     description,
     serviceType: options?.serviceType ?? name,
     url: path ? absoluteUrl(path) : undefined,
-    provider: {
-      '@type': 'ProfessionalService',
-      '@id': ORG_ID,
-      name: SITE_NAME,
-      url: SITE_URL,
-    },
+    provider,
     areaServed: {
       '@type': 'AdministrativeArea',
       name: SERVICE_AREA_LABEL,

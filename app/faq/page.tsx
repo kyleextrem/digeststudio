@@ -232,11 +232,19 @@ const categories = [
         question: 'Do you offer AI search optimisation?',
         answer: (
           <>
-            Yes. Digest Studio offers{' '}
+            Yes. Specialist managed AI search optimisation is delivered through{' '}
+            <a
+              href="https://www.foundside.com.au/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Foundside
+            </a>
+            , Digest Media&apos;s dedicated AI search agency. See our{' '}
             <Link href="/services/ai-search-optimisation">
               AI search optimisation
             </Link>{' '}
-            covering AEO and GEO foundations alongside traditional SEO. AI
+            introduction for how it fits alongside Digest Studio marketing. AI
             recommendations cannot be guaranteed.
           </>
         ),

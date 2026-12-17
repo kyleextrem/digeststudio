@@ -13,9 +13,9 @@ export const BUSINESS = {
   legalName: SITE_NAME,
   parentName: LEGAL_PARENT_NAME,
   description:
-    'Digest Studio is an independent marketing studio based in Newcastle, NSW. We help local businesses get found, trusted and chosen through website development, SEO, AI search optimisation, content marketing, reputation management and local advertising.',
+    'Digest Studio is an independent marketing studio based in Newcastle, NSW. We help local businesses get found, trusted and chosen through website development, SEO, content marketing, reputation management and local advertising. Specialist AI search optimisation is delivered through Foundside, Digest Media\'s dedicated AI search agency.',
   shortDescription:
-    'Independent Newcastle marketing studio specialising in websites, local SEO, AI search optimisation, content, reputation management and local advertising.',
+    'Independent Newcastle marketing studio specialising in websites, local SEO, content, reputation management and local advertising, with AI search optimisation through Foundside.',
   email: 'info@digeststudio.com.au',
   phoneDisplay: '+61 417 668 744',
   phoneE164: '+61417668744',
@@ -37,7 +37,7 @@ export const FOUNDER = {
   aboutPath: '/about',
   imagePath: '/kyle-profile.jpg',
   description:
-    'Founder of Digest Studio. Built Newcastle Digest and Testimo. Marketing and CRM background. Works directly with clients.',
+    'Founder of Digest Studio and Foundside. Built Newcastle Digest and Testimo. Marketing and CRM background. Works directly with clients.',
 } as const;
 
 export const SERVICE_AREAS = [
@@ -85,6 +85,15 @@ export const TESTIMO = {
     'A customer growth product in the Digest Media portfolio, created by Kyle Extrem, that helps businesses request Google reviews, testimonials and related assets after completed jobs.',
 } as const;
 
+export const FOUNDSIDE = {
+  name: 'Foundside',
+  url: 'https://www.foundside.com.au',
+  servicesUrl: 'https://www.foundside.com.au/services',
+  freeCheckUrl: 'https://www.foundside.com.au/free-ai-visibility-check',
+  description:
+    "Digest Media's dedicated specialist AI search optimisation agency, covering managed AI search optimisation, AI visibility audits, recommendation monitoring, answer engine optimisation and generative engine optimisation.",
+} as const;
+
 export const CORE_SERVICES = [
   {
     name: 'Website Development',
@@ -102,7 +111,7 @@ export const CORE_SERVICES = [
     name: 'AI Search Optimisation',
     href: '/services/ai-search-optimisation',
     description:
-      'Improving discoverability across traditional and AI-powered search through technical SEO, useful content, entity clarity and credible online authority.',
+      'AI search optimisation through Foundside, Digest Media\'s specialist AI search agency. Digest Studio can incorporate AI search considerations within broader marketing work; dedicated managed AI search engagements are directed to Foundside.',
   },
   {
     name: 'Advanced SEO',
@@ -164,6 +173,7 @@ export const ENTITY_IDS = {
   digestMedia: `${SITE_URL}/#digest-media`,
   newcastleDigest: `${SITE_URL}/#newcastle-digest`,
   testimo: `${SITE_URL}/#testimo`,
+  foundside: `${SITE_URL}/#foundside`,
 } as const;
 
 export function absoluteUrl(path = '/'): string {

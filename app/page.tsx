@@ -14,7 +14,7 @@ import Link from 'next/link';
 export const metadata: Metadata = pageMetadata({
   title: 'Marketing Agency Newcastle NSW | Digest Studio',
   description:
-    'Digest Studio is a Newcastle marketing agency specialising in website design, local SEO, AI search optimisation and content, backed by Newcastle Digest.',
+    'Digest Studio is a Newcastle marketing agency specialising in website design, local SEO and content, backed by Newcastle Digest. Specialist AI search optimisation is delivered through Foundside.',
   path: '/',
   absoluteTitle: true,
 });

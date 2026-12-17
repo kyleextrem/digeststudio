@@ -151,6 +151,19 @@ export default function ContactForm() {
           instead.
         </p>
       )}
+      <p className="mt-4 text-[13px] leading-relaxed text-accent/45">
+        Looking for managed AI search optimisation? Visit{' '}
+        <a
+          href="https://www.foundside.com.au/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-accent underline decoration-accent/20 underline-offset-4 hover:text-primary"
+        >
+          Foundside
+        </a>{' '}
+        directly. We do not transfer form details between sites without your
+        consent.
+      </p>
     </div>
   );
 }

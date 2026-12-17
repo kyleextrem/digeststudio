@@ -5,7 +5,7 @@ import { breadcrumbSchema, serviceSchema } from '@/lib/schema';
 export const metadata: Metadata = pageMetadata({
   title: 'Marketing Services & Packages Newcastle',
   description:
-    'Visibility Boost, Local Launch Pack and Growth Partner - packages for websites, local SEO, AI search optimisation, content and Newcastle Digest distribution.',
+    'Visibility Boost, Local Launch Pack and Growth Partner - packages for websites, local SEO, content and Newcastle Digest distribution. Specialist AI search is available through Foundside.',
   path: '/services',
 });
 

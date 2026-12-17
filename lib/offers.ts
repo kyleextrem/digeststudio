@@ -930,7 +930,7 @@ export const advancedSeo: OfferPageData = {
     'Deeper SEO for businesses that have outgrown basics - technical work, content that answers real queries, and authority that compounds.',
   proofLine: 'Local + broader search · Technical & content · Built for the Hunter market',
   primaryCta: { label: 'Book a Free Strategy Call', href: CAL },
-  secondaryCta: { label: 'See AI Search Optimisation', href: '/services/ai-search-optimisation' },
+  secondaryCta: { label: 'AI search through Foundside', href: '/services/ai-search-optimisation' },
   audienceIntro: 'For businesses that already show up sometimes - and want to own the category.',
   audiences: [
     {
@@ -946,7 +946,7 @@ export const advancedSeo: OfferPageData = {
       description: 'Reports full of vanity metrics. Thin work. We scope outcomes, not hours.',
     },
   ],
-  inclusionsIntro: 'Serious SEO without the black-box theatre. For AI answer engines and citation readiness, see our dedicated AI Search Optimisation service.',
+  inclusionsIntro: 'Serious SEO without the black-box theatre. For specialist AI search optimisation, see Foundside via our AI Search Optimisation introduction page.',
   inclusions: [
     {
       icon: Search,
@@ -1001,7 +1001,7 @@ export const advancedSeo: OfferPageData = {
     },
     {
       title: 'Connects to the rest',
-      description: 'Sites, content, reviews, Digest and AI search foundations - one system, not siloed tactics.',
+      description: 'Sites, content, reviews and Digest distribution - one system, with specialist AI search available through Foundside.',
     },
   ],
   proof: [
@@ -1025,7 +1025,7 @@ export const advancedSeo: OfferPageData = {
     },
     {
       question: 'How is this different from AI Search Optimisation?',
-      answer: 'Advanced SEO focuses on traditional organic growth - technical depth, ranking content and authority. AI Search Optimisation focuses on clarity for answer engines and generative systems. They complement each other and are often scoped together.',
+      answer: 'Advanced SEO focuses on traditional organic growth - technical depth, ranking content and authority. Specialist AI search optimisation is delivered through Foundside. Digest Studio can still incorporate AI search considerations within broader marketing work.',
     },
     {
       question: 'How long until results?',

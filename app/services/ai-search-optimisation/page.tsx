@@ -5,97 +5,20 @@ import { pageMetadata } from '@/lib/seo';
 import {
   breadcrumbSchema,
   faqPageSchema,
+  foundsideOrganization,
   serviceSchema,
 } from '@/lib/schema';
-import { BUSINESS, SITE_URL } from '@/lib/business';
+import { ENTITY_IDS, FOUNDSIDE, SITE_URL } from '@/lib/business';
 import { OfferFaqItem } from '@/components/FaqAccordion';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'AI Search Optimisation Newcastle | AEO & GEO | Digest Studio',
+  title: 'AI Search Optimisation through Foundside | Digest Studio',
   description:
-    'Digest Studio helps Newcastle businesses improve discoverability across traditional and AI-powered search through technical SEO, useful content, entity clarity and credible authority.',
+    'Learn how AI search optimisation fits alongside traditional SEO and Digest Studio marketing. Dedicated managed AI search is delivered through Foundside, Digest Media\'s specialist AI search agency.',
   path: '/services/ai-search-optimisation',
   absoluteTitle: true,
-  ogTitle: 'AI Search Optimisation Newcastle | AEO & GEO | Digest Studio',
+  ogTitle: 'AI Search Optimisation through Foundside | Digest Studio',
 });
-
-const CAL = BUSINESS.strategyCallUrl;
-
-const capabilities = [
-  {
-    title: 'AI search visibility assessments',
-    description:
-      'A practical review of how clearly your business appears across search results, AI answers and recommendation-style prompts relevant to your category.',
-  },
-  {
-    title: 'Buyer question and prompt research',
-    description:
-      'Identify the questions customers ask when researching services like yours, then map those questions to pages, answers and proof points.',
-  },
-  {
-    title: 'Competitor recommendation analysis',
-    description:
-      'Understand which businesses are currently being mentioned or cited for key prompts, and what evidence those systems appear to rely on.',
-  },
-  {
-    title: 'Technical SEO and crawler accessibility',
-    description:
-      'Improve crawlability, indexing, structured data accuracy and page clarity so search engines and AI systems can interpret your content reliably.',
-  },
-  {
-    title: 'Business entity optimisation',
-    description:
-      'Strengthen consistent business identity across your website, profiles and citations so your business is easier to recognise as a distinct local entity.',
-  },
-  {
-    title: 'Answer-first content development',
-    description:
-      'Create clear, useful pages that answer real customer questions directly before expanding into supporting detail.',
-  },
-  {
-    title: 'Service page optimisation',
-    description:
-      'Tighten commercial pages so they explain what you do, who you serve, where you operate and how engagement works.',
-  },
-  {
-    title: 'Reputation and citation opportunity research',
-    description:
-      'Identify credible places where accurate business mentions, reviews and references can support trust and discoverability.',
-  },
-  {
-    title: 'Visibility monitoring and reporting',
-    description:
-      'Track meaningful changes over time without pretending AI recommendations can be guaranteed or perfectly attributed.',
-  },
-] as const;
-
-const processSteps = [
-  {
-    title: 'Establish a visibility baseline',
-    description:
-      'Review current search presence, content gaps, entity clarity and how your business appears across relevant prompts and queries.',
-  },
-  {
-    title: 'Identify content, technical and authority gaps',
-    description:
-      'Prioritise the issues most likely to affect traditional rankings and AI answer inclusion for your service category.',
-  },
-  {
-    title: 'Implement prioritised improvements',
-    description:
-      'Fix technical and on-page foundations first, then improve the pages and business information AI systems and search engines rely on.',
-  },
-  {
-    title: 'Build useful content and credible recognition',
-    description:
-      'Publish answer-led service content and pursue accurate external mentions where they genuinely support local authority.',
-  },
-  {
-    title: 'Monitor changes over time',
-    description:
-      'Review progress, refine priorities and report what changed - including limitations in measuring AI referral and citation behaviour.',
-  },
-] as const;
 
 const faqs = [
   {
@@ -111,22 +34,17 @@ const faqs = [
   {
     question: 'What is the difference between SEO and AEO?',
     answer:
-      'SEO improves visibility in traditional search results. AEO improves the chance that answer engines and AI assistants can correctly understand and cite your business when people ask conversational questions. Digest Studio treats them as complementary.',
+      'SEO improves visibility in traditional search results. AEO improves the chance that answer engines and AI assistants can correctly understand and cite your business when people ask conversational questions. They are complementary disciplines.',
+  },
+  {
+    question: 'Who delivers managed AI search optimisation?',
+    answer:
+      'Dedicated managed AI search optimisation, AI visibility audits and recommendation monitoring are delivered through Foundside, Digest Media\'s specialist AI search agency. Digest Studio remains the broader digital marketing business and can incorporate AI search considerations within wider marketing engagements.',
   },
   {
     question: 'Can you guarantee that ChatGPT recommends my business?',
     answer:
-      'No. AI recommendations, citations and rankings cannot be guaranteed. Models change, sources vary, and local results depend on many factors outside any agency’s control. We focus on improving the foundations that make accurate recommendations more likely.',
-  },
-  {
-    question: 'How do you measure AI search visibility?',
-    answer:
-      'We combine traditional search metrics with practical checks against relevant prompts, referral signals where identifiable, and content or entity improvements that support clearer business representation. Not all AI-influenced visits can be attributed.',
-  },
-  {
-    question: 'How long does AI search optimisation take?',
-    answer:
-      'Useful foundation work can begin quickly, but meaningful visibility changes usually take ongoing effort over months. Timelines depend on your current website, competition and content quality.',
+      'No. AI recommendations, citations and rankings cannot be guaranteed. Models change, sources vary, and results depend on many factors outside any agency\'s control. The work focuses on improving foundations that make accurate recommendations more likely.',
   },
   {
     question: 'Does my business still need traditional SEO?',
@@ -134,9 +52,14 @@ const faqs = [
       'Yes. Strong technical SEO, local search foundations and useful pages remain essential. AI search optimisation complements traditional SEO; it does not replace Google Business Profile work, local SEO or quality website content.',
   },
   {
-    question: 'Can AI search optimisation be included in an existing marketing engagement?',
+    question: 'When should I choose Digest Studio vs Foundside?',
     answer:
-      'Yes. It can sit alongside Local SEO, Advanced SEO, website work or Growth Partner. Scope is agreed after a strategy call so the work matches your current foundations and priorities.',
+      'Choose Digest Studio when you need broader marketing support such as websites, local SEO, content, paid ads, reputation or local advertising. Choose Foundside when you need specialist managed AI search optimisation, AI visibility audits or ongoing AI recommendation monitoring.',
+  },
+  {
+    question: 'Can AI search work sit alongside an existing Digest Studio engagement?',
+    answer:
+      'Yes. Digest Studio can incorporate AI search considerations within broader marketing work. When a dedicated managed AI search engagement is the right fit, that work is directed to Foundside so each business stays focused on what it owns.',
   },
 ] as const;
 
@@ -148,10 +71,22 @@ const schemas = [
   ]),
   serviceSchema(
     'AI Search Optimisation',
-    'AI search optimisation for Newcastle businesses covering AEO, GEO, technical SEO, entity clarity and answer-first content.',
+    'Specialist AI search optimisation delivered through Foundside, Digest Media\'s dedicated AI search agency, introduced here as a complementary capability alongside Digest Studio marketing.',
     '/services/ai-search-optimisation',
-    { serviceType: 'AI Search Optimisation' },
+    {
+      serviceType: 'AI Search Optimisation',
+      provider: {
+        '@type': 'Organization',
+        '@id': ENTITY_IDS.foundside,
+        name: FOUNDSIDE.name,
+        url: FOUNDSIDE.url,
+      },
+    },
   ),
+  {
+    '@context': 'https://schema.org',
+    ...foundsideOrganization,
+  },
   faqPageSchema(faqs, `${SITE_URL}/services/ai-search-optimisation`),
 ];
 
@@ -202,38 +137,39 @@ export default function AiSearchOptimisationPage() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <span className="mb-5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              AI Search · AEO · GEO
+              Through Foundside · AEO · GEO
             </span>
             <h1 className="mb-6 font-heading text-[2.5rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-[3.25rem]">
-              AI Search Optimisation for Newcastle Businesses
+              AI search optimisation, delivered through Foundside.
             </h1>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/55 md:text-xl">
-              A practical engagement for Newcastle businesses that need clearer
-              websites, stronger local search foundations and better readiness for
-              AI-assisted discovery - without guaranteed rankings or AI
-              recommendations.
+              Digest Studio works alongside Foundside, our specialist AI search
+              optimisation business, to help Australian businesses improve how they
+              appear when customers use AI to research and compare providers.
             </p>
             <div className="mb-8 flex flex-wrap items-center gap-4">
               <a
-                href={CAL}
+                href={FOUNDSIDE.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-2xl bg-primary px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white hover:text-accent"
               >
-                Book a Free Strategy Call
+                Explore Foundside
                 <ArrowRight className="h-4 w-4" />
               </a>
-              <Link
-                href="/growth-audit"
+              <a
+                href={FOUNDSIDE.freeCheckUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[15px] font-medium text-white/55 transition-colors hover:text-white"
               >
-                Get a free growth audit
+                Get a free AI visibility check
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </div>
             <p className="text-[13px] text-white/35">
-              Complements Local SEO and Advanced SEO · No guaranteed AI
-              recommendations
+              Foundside is Digest Media&apos;s specialist AI search agency · Complements
+              Digest Studio marketing
             </p>
           </div>
         </div>
@@ -257,21 +193,16 @@ export default function AiSearchOptimisationPage() {
             claims.
           </p>
           <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
-            For Newcastle businesses, this usually builds on{' '}
-            <Link
-              href="/local-seo-newcastle-nsw"
+            For a deeper look at how Foundside approaches the work, see{' '}
+            <a
+              href={FOUNDSIDE.servicesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-medium text-accent underline underline-offset-4 hover:text-primary"
             >
-              local SEO
-            </Link>{' '}
-            and can extend into{' '}
-            <Link
-              href="/services/advanced-seo"
-              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
-            >
-              advanced SEO
-            </Link>{' '}
-            when competitive terms and authority work matter.
+              Foundside services
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -279,98 +210,34 @@ export default function AiSearchOptimisationPage() {
       <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-            Why AI search visibility matters
+            How AI search fits a broader marketing strategy
           </h2>
           <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
-            Customers increasingly use conversational search and AI-generated
-            answers to research products, services and local businesses before they
-            click a traditional results page.
+            Customers still find businesses through websites, Google Search, Maps,
+            reviews, content and advertising. AI-assisted discovery sits on top of
+            those foundations. If your service pages are thin, your business
+            information is inconsistent, or your local SEO is weak, AI systems have
+            less reliable material to work with.
           </p>
           <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
-            If your website, Google presence, reviews and service pages are unclear
-            or inconsistent, AI systems and search engines have less reliable
-            material to work with. Improving those foundations helps people -
-            and the systems they use - understand what you offer, where you operate
-            and why you are a credible option.
+            Digest Studio helps with the broader system: websites, traditional and
+            local SEO, content, reputation, paid media and local advertising through
+            Newcastle Digest. Foundside focuses on specialist managed AI search
+            optimisation when that is the priority engagement.
           </p>
-        </div>
-      </section>
-
-      <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 max-w-2xl md:mb-12">
-            <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              What Digest Studio can help with
-            </span>
-            <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-              Practical work, not vague AI promises.
-            </h2>
-            <p className="text-base leading-relaxed text-accent/50 md:text-lg">
-              AI search optimisation at Digest Studio is grounded in useful content,
-              accurate business information and technical clarity.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-[#ececec] bg-white p-7 md:p-8"
-              >
-                <h3 className="mb-3 font-heading text-lg font-bold tracking-tight text-accent">
-                  {item.title}
-                </h3>
-                <p className="text-[14px] leading-relaxed text-accent/55">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-10 md:mb-14">
-            <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              How the process works
-            </span>
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-              A clear methodology.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-5">
-            {processSteps.map((step, i) => (
-              <div key={step.title}>
-                <div className="mb-4 font-heading text-4xl font-bold tabular-nums text-primary/20">
-                  0{i + 1}
-                </div>
-                <h3 className="mb-2 font-heading text-lg font-bold tracking-tight text-accent">
-                  {step.title}
-                </h3>
-                <p className="text-[14px] leading-relaxed text-accent/55">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
       <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-            How this relates to Local SEO and Advanced SEO
+            Traditional SEO and AI search
           </h2>
           <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
-            AI search optimisation complements traditional SEO rather than replacing
-            it. Local SEO remains the foundation for Google Search and Maps
-            visibility in Newcastle and the Hunter. Advanced SEO goes deeper on
-            technical work, content clusters and authority for competitive terms.
-          </p>
-          <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
-            This page focuses specifically on helping businesses become clearer,
-            more citable and more useful across AI-assisted discovery - using the
-            same evidence-based foundations that support strong SEO.
+            Traditional SEO improves how people find you in search results and Maps.
+            AI search optimisation improves how clearly answer engines and generative
+            systems can interpret, cite and recommend your business. They reinforce
+            each other; neither replaces the other.
           </p>
           <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-accent/60">
             <li>
@@ -380,7 +247,7 @@ export default function AiSearchOptimisationPage() {
               >
                 Local SEO Newcastle NSW
               </Link>{' '}
-              - Maps, GBP and local search foundations
+              - Maps, GBP and local search foundations with Digest Studio
             </li>
             <li>
               <Link
@@ -389,83 +256,127 @@ export default function AiSearchOptimisationPage() {
               >
                 Advanced SEO
               </Link>{' '}
-              - deeper technical, content and authority work
+              - deeper technical, content and authority work with Digest Studio
             </li>
             <li>
-              <Link
-                href="/services/reputation-management"
+              <a
+                href={FOUNDSIDE.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-medium text-accent underline underline-offset-4 hover:text-primary"
               >
-                Reputation management
-              </Link>{' '}
-              - reviews and trust signals via Testimo
+                Foundside
+              </a>{' '}
+              - specialist managed AI search optimisation
             </li>
           </ul>
         </div>
       </section>
 
+      <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-2xl md:mb-12">
+            <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+              Choosing the right path
+            </span>
+            <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
+              When to use Digest Studio or Foundside.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#ececec] bg-white p-7 md:p-8">
+              <h3 className="mb-3 font-heading text-lg font-bold tracking-tight text-accent">
+                Broader marketing support
+              </h3>
+              <p className="mb-4 text-[14px] leading-relaxed text-accent/55">
+                Choose Digest Studio when you need websites, local SEO, content,
+                paid advertising, reputation management, local advertising or a
+                joined-up marketing strategy. AI search considerations can still sit
+                inside that wider work.
+              </p>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent hover:text-primary"
+              >
+                View Digest Studio services
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-[#ececec] bg-white p-7 md:p-8">
+              <h3 className="mb-3 font-heading text-lg font-bold tracking-tight text-accent">
+                Specialist managed AI search
+              </h3>
+              <p className="mb-4 text-[14px] leading-relaxed text-accent/55">
+                Choose Foundside when you need dedicated AI search optimisation, AI
+                visibility audits, recommendation monitoring, AEO or GEO research and
+                ongoing specialist implementation.
+              </p>
+              <a
+                href={FOUNDSIDE.servicesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent hover:text-primary"
+              >
+                Explore Foundside services
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-            What the proposed engagement includes
+            About Foundside
           </h2>
           <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
-            Digest Studio scopes AI search optimisation as a practical marketing
-            engagement, not a research paper. After a strategy call or growth audit,
-            work typically focuses on the highest-priority gaps for your business:
-            technical and crawl issues, unclear service pages, inconsistent business
-            information, weak answers to buyer questions, and missing trust signals.
+            Foundside is Digest Media&apos;s dedicated specialist AI search
+            optimisation agency. It is a related brand within the same group as
+            Digest Studio, Newcastle Digest and Testimo - not an unrelated third-party
+            endorsement.
           </p>
-          <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
-            Deliverables are agreed before work starts. Pricing is not published as a
-            fixed package on this page. The engagement can stand alone or sit inside
-            an existing{' '}
-            <Link
-              href="/packages/growth-partner"
-              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
-            >
-              Growth Partner
-            </Link>
-            ,{' '}
-            <Link
-              href="/local-seo-newcastle-nsw"
-              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
-            >
-              Local SEO
-            </Link>{' '}
-            or{' '}
-            <Link
-              href="/services/advanced-seo"
-              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
-            >
-              Advanced SEO
-            </Link>{' '}
-            engagement.
+          <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
+            Digest Studio remains the broader digital marketing business. Dedicated
+            AI search engagements are directed to Foundside so each brand stays clear
+            about what it owns.
           </p>
+          <ul className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-accent/60">
+            <li>
+              <a
+                href={FOUNDSIDE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-4 hover:text-primary"
+              >
+                foundside.com.au
+              </a>
+            </li>
+            <li>
+              <a
+                href={FOUNDSIDE.servicesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-4 hover:text-primary"
+              >
+                Foundside services
+              </a>
+            </li>
+            <li>
+              <a
+                href={FOUNDSIDE.freeCheckUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-4 hover:text-primary"
+              >
+                Free AI visibility check
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
-            Who is AI search optimisation suitable for?
-          </h2>
-          <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
-            Digest Studio works with local service businesses, professional
-            services, hospitality, and health and wellness businesses that want to
-            be easier to find and trust - including when customers research through
-            AI-assisted tools.
-          </p>
-          <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
-            It is especially relevant if your website under-explains what you do,
-            your service pages are thin, your business information is inconsistent
-            across the web, or you already have local SEO foundations and want the
-            next layer of clarity for AI discovery.
-          </p>
-        </div>
-      </section>
-
-      <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-8 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
             Frequently asked questions
@@ -481,9 +392,8 @@ export default function AiSearchOptimisationPage() {
           </div>
           <p className="mt-8 text-[14px] leading-relaxed text-accent/45">
             Important: AI recommendations, citations and rankings cannot be
-            guaranteed. Digest Studio improves the foundations that support accurate
-            discovery; outcomes always depend on competition, model behaviour and
-            factors outside our control.
+            guaranteed. Outcomes depend on competition, model behaviour and factors
+            outside any agency&apos;s control.
           </p>
         </div>
       </section>
@@ -492,30 +402,32 @@ export default function AiSearchOptimisationPage() {
         <div className="mx-auto flex max-w-3xl flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="mb-3 font-heading text-2xl font-bold tracking-tight md:text-3xl">
-              Want a clearer view of your AI search readiness?
+              Ready for specialist AI search support?
             </h2>
             <p className="max-w-md text-[15px] leading-relaxed text-white/55">
-              Book a free strategy call, or start with a growth audit. We will look
-              at your current foundations and whether AI search optimisation belongs
-              in the next stage of work.
+              Explore Foundside for managed AI search optimisation, or start with a
+              free AI visibility check. For broader marketing support, stay with
+              Digest Studio.
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:items-end">
             <a
-              href={CAL}
+              href={FOUNDSIDE.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 rounded-2xl bg-primary px-7 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-white hover:text-accent"
             >
-              Book a Free Strategy Call
+              Explore Foundside
               <ArrowRight className="h-4 w-4" />
             </a>
-            <Link
-              href="/growth-audit"
+            <a
+              href={FOUNDSIDE.freeCheckUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[14px] font-medium text-white/55 underline underline-offset-4 hover:text-white"
             >
-              Or get a free growth audit
-            </Link>
+              Get a free AI visibility check
+            </a>
           </div>
         </div>
       </section>

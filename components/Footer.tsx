@@ -9,7 +9,7 @@ const services = [
     { label: 'Growth Partner', href: '/packages/growth-partner' },
     { label: 'Website Design', href: '/services/website-development' },
     { label: 'Local SEO', href: '/local-seo-newcastle-nsw' },
-    { label: 'AI Search Optimisation', href: '/services/ai-search-optimisation' },
+    { label: 'AI Search (via Foundside)', href: '/services/ai-search-optimisation' },
     { label: 'Content Marketing', href: '/services/content-marketing' },
     { label: 'Paid Ads', href: '/services/paid-ads' },
     { label: 'Advanced SEO', href: '/services/advanced-seo' },
@@ -32,6 +32,7 @@ const resources = [
     { label: 'Seed to Sleep', href: '/work/seed-to-sleep' },
     { label: 'Newcastle Digest', href: '/brands/newcastle-digest' },
     { label: 'Testimo', href: '/brands/testimo' },
+    { label: 'Foundside', href: 'https://www.foundside.com.au' },
 ] as const;
 
 const social = [
@@ -130,12 +131,23 @@ export default function Footer() {
                         <ul className="space-y-2.5">
                             {resources.map((item) => (
                                 <li key={item.href}>
-                                    <Link
-                                        href={item.href}
-                                        className="text-[14px] text-accent/55 hover:text-primary transition-colors"
-                                    >
-                                        {item.label}
-                                    </Link>
+                                    {item.href.startsWith('http') ? (
+                                        <a
+                                            href={item.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-[14px] text-accent/55 hover:text-primary transition-colors"
+                                        >
+                                            {item.label}
+                                        </a>
+                                    ) : (
+                                        <Link
+                                            href={item.href}
+                                            className="text-[14px] text-accent/55 hover:text-primary transition-colors"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    )}
                                 </li>
                             ))}
                         </ul>

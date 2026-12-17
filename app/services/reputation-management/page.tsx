@@ -128,7 +128,7 @@ export default function ReputationManagementPage() {
               href="/services/ai-search-optimisation"
               className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
             >
-              AI search optimisation
+              AI search optimisation through Foundside
             </Link>
             , where accurate reviews and citations support clearer business
             recognition.

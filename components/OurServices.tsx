@@ -33,9 +33,9 @@ const services = [
     {
         icon: Sparkles,
         title: 'AI Search',
-        outcome: 'Show up in AI answers',
+        outcome: 'Through Foundside',
         description:
-            'Improve clarity for traditional search and AI-powered discovery - without guaranteed recommendations.',
+            'AI search optimisation through Foundside - specialist AEO and GEO alongside broader Digest Studio marketing.',
         href: '/services/ai-search-optimisation',
     },
     {

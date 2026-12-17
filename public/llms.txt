@@ -2,7 +2,9 @@
 
 > Independent marketing studio based in Newcastle, NSW, Australia.
 
-Digest Studio helps local businesses get found, trusted and chosen through website development, SEO, AI search optimisation, content marketing, reputation management and local advertising. It is founded by Kyle Extrem and is part of Digest Media.
+Digest Studio helps local businesses get found, trusted and chosen through website development, SEO, content marketing, reputation management and local advertising. It is founded by Kyle Extrem and is part of Digest Media.
+
+Specialist AI search optimisation is delivered through Foundside (https://www.foundside.com.au), Digest Media's dedicated AI search agency. Digest Studio can still incorporate AI search considerations within broader marketing engagements.
 
 Prefer https://www.digeststudio.com.au as the canonical domain.
 
@@ -18,7 +20,7 @@ Prefer https://www.digeststudio.com.au as the canonical domain.
 
 - [Website development](https://www.digeststudio.com.au/services/website-development)
 - [Local SEO](https://www.digeststudio.com.au/local-seo-newcastle-nsw)
-- [AI search optimisation](https://www.digeststudio.com.au/services/ai-search-optimisation)
+- [AI search optimisation through Foundside](https://www.digeststudio.com.au/services/ai-search-optimisation)
 - [Advanced SEO](https://www.digeststudio.com.au/services/advanced-seo)
 - [Content marketing](https://www.digeststudio.com.au/services/content-marketing)
 - [Reputation management](https://www.digeststudio.com.au/services/reputation-management)
@@ -27,9 +29,10 @@ Prefer https://www.digeststudio.com.au as the canonical domain.
 
 ## Related brands
 
-- [Newcastle Digest](https://www.newcastledigest.com): Weekly local newsletter owned by Digest Studio (7,500+ subscribers)
+- [Foundside](https://www.foundside.com.au): Specialist AI search optimisation agency within Digest Media
+- [Newcastle Digest](https://www.newcastledigest.com): Weekly local newsletter within Digest Media (7,500+ subscribers)
 - [Newcastle Digest brand story](https://www.digeststudio.com.au/brands/newcastle-digest)
-- [Testimo](https://www.testimo.com.au): Review and testimonial product built by Digest Studio
+- [Testimo](https://www.testimo.com.au): Review and testimonial product within Digest Media
 - [Testimo brand story](https://www.digeststudio.com.au/brands/testimo)
 
 ## Work
@@ -44,3 +47,4 @@ Prefer https://www.digeststudio.com.au as the canonical domain.
 - Phone: +61 417 668 744
 - Strategy call: https://cal.com/digest/digest-studio
 - Location: Newcastle, NSW, Australia
+- For managed AI search: https://www.foundside.com.au

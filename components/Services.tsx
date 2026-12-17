@@ -116,7 +116,7 @@ const additional = [
   {
     title: 'AI Search Optimisation',
     description:
-      'AEO and GEO foundations - clearer entity signals, answer-first content and crawler-ready pages.',
+      'AI search optimisation through Foundside - specialist AEO and GEO delivered by Digest Media\'s AI search agency.',
     visual: 'seo' as const,
     href: '/services/ai-search-optimisation' as string | null,
   },
