@@ -660,7 +660,7 @@ export const websiteDesign: OfferPageData = {
       label: 'Web Design Newcastle NSW',
       href: '/web-design-newcastle-nsw',
       description:
-        'Local landing page covering what\'s included, published pricing, process and Newcastle case studies.',
+        'Newcastle web design page with pricing from $2,500, local case studies and common buyer questions.',
     },
   ],
 };
