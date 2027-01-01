@@ -378,6 +378,36 @@ export default function OfferLandingPage({ offerId }: { offerId: string }) {
         </div>
       </section>
 
+      {data.relatedLinks && data.relatedLinks.length > 0 && (
+        <section className="border-t border-[#f0f0f0] px-6 py-12 md:py-14">
+          <div className="mx-auto max-w-7xl">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
+              Related
+            </p>
+            <ul className="space-y-3">
+              {data.relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group inline-flex flex-col gap-1"
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-accent transition-colors group-hover:text-primary">
+                      {link.label}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    {link.description && (
+                      <span className="text-[14px] leading-relaxed text-accent/50">
+                        {link.description}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* 8. Final CTA */}
       <section className="border-t border-[#f0f0f0] px-6 py-20 md:py-28">
         <div className="mx-auto max-w-7xl">

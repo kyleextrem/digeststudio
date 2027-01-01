@@ -54,6 +54,12 @@ export type OfferFaq = {
   answer: string;
 };
 
+export type OfferRelatedLink = {
+  label: string;
+  href: string;
+  description?: string;
+};
+
 export type OfferPageData = {
   slug: string;
   path: string;
@@ -79,6 +85,7 @@ export type OfferPageData = {
   why: OfferWhy[];
   proof: OfferProof[];
   faqs: OfferFaq[];
+  relatedLinks?: OfferRelatedLink[];
 };
 
 const CAL = 'https://cal.com/digest/digest-studio';
@@ -646,6 +653,14 @@ export const websiteDesign: OfferPageData = {
     {
       question: 'What about hosting?',
       answer: 'We set you up on reliable hosting and explain ongoing costs clearly before you commit.',
+    },
+  ],
+  relatedLinks: [
+    {
+      label: 'Web Design Newcastle NSW',
+      href: '/web-design-newcastle-nsw',
+      description:
+        'Local landing page covering what\'s included, published pricing, process and Newcastle case studies.',
     },
   ],
 };
