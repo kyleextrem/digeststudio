@@ -9,6 +9,7 @@ const services = [
     { label: 'Local Launch Pack', href: '/packages/local-launch-pack' },
     { label: 'Growth Partner', href: '/packages/growth-partner' },
     { label: 'Website Design', href: '/services/website-development' },
+    { label: 'Web Design Newcastle', href: '/web-design-newcastle-nsw' },
     { label: 'Local SEO', href: '/local-seo-newcastle-nsw' },
     { label: 'AI Search (via Foundside)', href: '/services/ai-search-optimisation' },
     { label: 'Content Marketing', href: '/services/content-marketing' },

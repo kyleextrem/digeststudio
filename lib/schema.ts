@@ -229,6 +229,11 @@ export function serviceSchema(
     serviceType?: string;
     price?: string;
     priceCurrency?: string;
+    /**
+     * Optional city-level areaServed override. When omitted, defaults to the
+     * Hunter region AdministrativeArea label used across service pages.
+     */
+    areaServedCities?: readonly string[];
     /** Defaults to Digest Studio. Use for sibling brands when they are the true provider. */
     provider?: {
       '@type': string;
@@ -245,6 +250,24 @@ export function serviceSchema(
     url: SITE_URL,
   };
 
+  const areaServed = options?.areaServedCities?.length
+    ? options.areaServedCities.map((cityName) => ({
+        '@type': 'City' as const,
+        name: cityName,
+        containedInPlace: {
+          '@type': 'AdministrativeArea' as const,
+          name: 'New South Wales',
+          containedInPlace: {
+            '@type': 'Country' as const,
+            name: 'Australia',
+          },
+        },
+      }))
+    : {
+        '@type': 'AdministrativeArea' as const,
+        name: SERVICE_AREA_LABEL,
+      };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -253,10 +276,7 @@ export function serviceSchema(
     serviceType: options?.serviceType ?? name,
     url: path ? absoluteUrl(path) : undefined,
     provider,
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: SERVICE_AREA_LABEL,
-    },
+    areaServed,
     ...(options?.price
       ? {
           offers: {
