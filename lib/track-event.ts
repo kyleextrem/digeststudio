@@ -1,4 +1,5 @@
 import { track } from '@vercel/analytics';
+import { hasAnalyticsConsent } from '@/lib/consent';
 
 type EventValue = string | number | boolean;
 type EventParams = Record<string, EventValue>;
@@ -44,14 +45,8 @@ export function detectAiReferrer(referrer = ''): string | null {
 }
 
 /**
- * Sends a custom event to GA4, Vercel Analytics, and optionally Google Ads conversion.
- *
- * When an identifiable AI referrer is present, attaches `ai_referrer`
- * as an event parameter only. This does not:
- * - create an extra page_view
- * - overwrite GA4 session source / medium
- * - change consent behaviour
- * - classify ordinary Google organic traffic as AI
+ * Sends a custom event to GA4 and Vercel Analytics.
+ * GA4 events fire only after analytics cookie consent.
  */
 export function trackEvent(name: string, params?: EventParams) {
   if (typeof window === 'undefined') return;
@@ -62,7 +57,9 @@ export function trackEvent(name: string, params?: EventParams) {
     ...(aiReferrer ? { ai_referrer: aiReferrer } : {}),
   };
 
-  window.gtag?.('event', name, enriched);
+  if (hasAnalyticsConsent()) {
+    window.gtag?.('event', name, enriched);
+  }
 
   try {
     track(name, enriched);

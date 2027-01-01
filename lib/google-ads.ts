@@ -1,3 +1,5 @@
+import { hasAdvertisingConsent } from '@/lib/consent';
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -28,9 +30,12 @@ export function trackGoogleAdsConversion(label?: string) {
   if (typeof window === 'undefined' || !window.gtag) {
     return;
   }
+  if (!hasAdvertisingConsent()) {
+    return;
+  }
 
   const config = getGoogleAdsConfig();
-  
+
   if (!config.adsId || !label) {
     return;
   }

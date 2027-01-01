@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
-import { trackLead } from '@/lib/track-event';
-import { trackGoogleAdsConversion, getGoogleAdsConfig } from '@/lib/google-ads';
+import { trackEnquirySuccess } from '@/lib/lead-tracking';
+import { getOrCreateSubmissionId } from '@/lib/submission-id';
+import { VISIBILITY_CATEGORIES } from '@/lib/visibility-audit';
 import CalLink from './CalLink';
 
 const SUBURBS = [
@@ -39,58 +40,7 @@ const INDUSTRIES = [
     'Other',
 ];
 
-const CATEGORIES = [
-    {
-        id: 'gbp',
-        name: 'Google Business Profile',
-        description: 'How you show up when someone searches your business on Google.',
-        questions: [
-            'Is your Google Business Profile claimed and verified?',
-            'Do you have 20+ Google reviews?',
-            'Have you posted on your Google Business Profile in the last 30 days?',
-        ],
-    },
-    {
-        id: 'seo',
-        name: 'Local SEO',
-        description: 'Whether Newcastle locals can find you when they search for your service.',
-        questions: [
-            'Does your website mention your Newcastle suburb and service in the page title?',
-            'Are you listed on at least 5 local directories (Yellow Pages, True Local, etc.)?',
-            'Do you appear in the Google Map Pack for your main service?',
-        ],
-    },
-    {
-        id: 'reviews',
-        name: 'Reviews & Reputation',
-        description: 'What customers see when they\'re deciding whether to trust you.',
-        questions: [
-            'Do you actively ask customers for reviews?',
-            'Do you respond to all your Google reviews?',
-            'Do you have a system for handling negative reviews?',
-        ],
-    },
-    {
-        id: 'social',
-        name: 'Social & Content',
-        description: 'How active and consistent your presence is beyond Google.',
-        questions: [
-            'Do you post on social media at least once a week?',
-            'Have you published a blog post or local guide in the last 3 months?',
-            'Do you have a consistent visual brand across your social profiles?',
-        ],
-    },
-    {
-        id: 'web',
-        name: 'Website & Conversion',
-        description: 'Whether your website actually turns visitors into calls and bookings.',
-        questions: [
-            'Does your website load in under 3 seconds on mobile?',
-            'Is your phone number clickable on mobile?',
-            'Does your homepage clearly state what you do and where you are?',
-        ],
-    },
-] as const;
+const CATEGORIES = VISIBILITY_CATEGORIES;
 
 type Step = 1 | 2 | 3;
 
@@ -243,31 +193,37 @@ const VisibilityAudit: React.FC = () => {
         setSubmitError('');
 
         const payload = {
+            submissionId: getOrCreateSubmissionId('ds_visibility_audit_submission'),
             firstname: lead.firstName,
             email: lead.email,
             phone: lead.phone || undefined,
+            businessName: business.businessName,
             audit_score: totalScore,
             audit_band: bandInfo.label,
             audit_suburb: business.suburb,
             audit_industry: business.industry,
+            answers,
         };
 
-        console.log('[audit-lead] payload:', payload);
-
         try {
-            const res = await fetch('/api/audit-lead', {
+            const body = JSON.stringify(payload);
+            let res = await fetch('/api/audit-lead', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload),
+                body,
             });
-            if (!res.ok) throw new Error('Submission failed');
-            
-            const adsConfig = getGoogleAdsConfig();
-            if (adsConfig.visibilityAuditLabel) {
-                trackGoogleAdsConversion(adsConfig.visibilityAuditLabel);
+            let data = (await res.json().catch(() => ({}))) as { notification?: 'sent' | 'pending' };
+            if (res.ok && data.notification === 'pending') {
+                res = await fetch('/api/audit-lead', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body,
+                });
+                data = (await res.json().catch(() => ({}))) as { notification?: 'sent' | 'pending' };
             }
-            
-            trackLead({ form: 'visibility_audit', score: totalScore });
+            if (!res.ok) throw new Error('Submission failed');
+
+            trackEnquirySuccess('visibility_audit', { score: totalScore });
             
             setSubmitted(true);
         } catch {

@@ -29,8 +29,9 @@ If any variable is unset, that conversion will not fire (no-op). The site will w
 
 - **gtag setup:** `app/layout.tsx` loads the Google Ads ID onto the existing gtag instance (reuses GA4's gtag, no double-load)
 - **Conversion helper:** `lib/google-ads.ts` reads env vars and fires `gtag('event', 'conversion', ...)`
-- **Form tracking:** `components/GrowthAuditForm.tsx` and `components/VisibilityAudit.tsx` fire conversions on successful lead capture
-- **Cal link tracking:** `components/CalLink.tsx` wraps all Cal.com links and fires on click
+- **Form tracking:** Growth Audit, Visibility Audit, and the homepage contact form fire conversions only after a confirmed successful submission, and only with advertising consent
+- **Cal link tracking:** `components/CalLink.tsx` wraps all Cal.com links and fires on click, subject to consent
+- **Consent:** GA4 loads after analytics consent. Meta Pixel and Google Ads load after advertising consent. Tracking IDs are unchanged.
 
 ## Testing with Google Tag Assistant
 
@@ -52,4 +53,4 @@ If any variable is unset, that conversion will not fire (no-op). The site will w
 
 ## Contact 404
 
-The route `/contact` currently returns 404. This was noted during implementation but not fixed as requested.
+The route `/contact` redirects to the homepage contact section at `/#contact`.

@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { captureLead } from '@/lib/lead-capture';
+import { toHtml } from '@/lib/hubspot';
 import {
   normaliseWebsite,
   validateGrowthAudit,
   type GrowthAuditFields,
 } from '@/lib/growth-audit';
-
-const HUBSPOT_CONTACTS_URL = 'https://api.hubapi.com/crm/v3/objects/contacts';
-const HUBSPOT_NOTES_URL = 'https://api.hubapi.com/crm/v3/objects/notes';
-const NOTE_TO_CONTACT = 202;
+import { readSubmissionId } from '@/lib/submission-id';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -26,7 +25,7 @@ function readImprovements(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === 'string');
 }
 
-function parseBody(value: unknown): GrowthAuditFields {
+function parseBody(value: unknown): GrowthAuditFields & { submissionId: string } {
   const body = isRecord(value) ? value : {};
 
   return {
@@ -42,19 +41,8 @@ function parseBody(value: unknown): GrowthAuditFields {
     phone: readString(body.phone),
     consent: readBoolean(body.consent),
     dsHp: readString(body.dsHp),
+    submissionId: readSubmissionId(body.submissionId),
   };
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function toHtml(value: string): string {
-  return escapeHtml(value.trim()).replace(/\n/g, '<br>');
 }
 
 function splitName(fullName: string): { firstname: string; lastname: string } {
@@ -65,34 +53,22 @@ function splitName(fullName: string): { firstname: string; lastname: string } {
   };
 }
 
-function buildBrief(input: GrowthAuditFields): string {
-  const lines = [
-    'Newcastle Business Growth Audit application',
-    '',
-    `Business: ${input.businessName.trim()}`,
-    `Website: ${normaliseWebsite(input.website)}`,
-    `Industry: ${input.industry.trim()}`,
-    `Suburb: ${input.suburb.trim()}`,
-    `Trying to improve: ${input.improvements.join(', ')}`,
-    '',
-    'What is frustrating them:',
-    input.frustration.trim(),
-  ];
+function contactProperties(input: GrowthAuditFields): Record<string, string> {
+  const { firstname, lastname } = splitName(input.name);
+  const properties: Record<string, string> = {
+    firstname,
+    email: input.email.trim(),
+    phone: input.phone.trim(),
+    company: input.businessName.trim(),
+    website: normaliseWebsite(input.website),
+    city: input.suburb.trim(),
+    audit_suburb: input.suburb.trim(),
+    audit_industry: input.industry.trim(),
+    lead_source_audit: 'Growth Audit',
+  };
 
-  const opportunity = input.opportunity.trim();
-  if (opportunity) {
-    lines.push('', 'Biggest difference over the next 6-12 months:', opportunity);
-  }
-
-  lines.push(
-    '',
-    `Name: ${input.name.trim()}`,
-    `Email: ${input.email.trim()}`,
-    `Phone: ${input.phone.trim()}`,
-    'Consent: yes',
-  );
-
-  return lines.join('\n');
+  if (lastname) properties.lastname = lastname;
+  return properties;
 }
 
 function buildNoteHtml(input: GrowthAuditFields): string {
@@ -116,165 +92,6 @@ function buildNoteHtml(input: GrowthAuditFields): string {
     .join('');
 }
 
-function invalidPropertyNames(errorBody: unknown): string[] {
-  const message = isRecord(errorBody) ? readString(errorBody.message) : '';
-  const names = new Set<string>();
-  const pattern = /"name"\s*:\s*"([^"]+)"/g;
-  let match = pattern.exec(message);
-  while (match) {
-    if (match[1]) names.add(match[1]);
-    match = pattern.exec(message);
-  }
-  return [...names];
-}
-
-function contactIdFromConflict(errorBody: unknown): string | null {
-  const message = isRecord(errorBody) ? readString(errorBody.message) : '';
-  const match = message.match(/Existing ID:\s*(\d+)/i);
-  return match?.[1] ?? null;
-}
-
-function hubSpotToken(): string {
-  const token = process.env.HUBSPOT_PRIVATE_APP_TOKEN;
-  if (!token) {
-    throw new Error('HUBSPOT_PRIVATE_APP_TOKEN is not configured');
-  }
-  return token;
-}
-
-async function hubSpot(url: string, method: string, body: unknown) {
-  return fetch(url, {
-    method,
-    headers: {
-      Authorization: `Bearer ${hubSpotToken()}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body),
-  });
-}
-
-function contactProperties(input: GrowthAuditFields): Record<string, string> {
-  const { firstname, lastname } = splitName(input.name);
-  const properties: Record<string, string> = {
-    firstname,
-    email: input.email.trim(),
-    phone: input.phone.trim(),
-    company: input.businessName.trim(),
-    website: normaliseWebsite(input.website),
-    city: input.suburb.trim(),
-    audit_suburb: input.suburb.trim(),
-    audit_industry: input.industry.trim(),
-    lead_source_audit: 'Growth Audit',
-  };
-
-  if (lastname) properties.lastname = lastname;
-  return properties;
-}
-
-function withoutProperties(
-  properties: Record<string, string>,
-  invalid: string[],
-): Record<string, string> {
-  return Object.fromEntries(
-    Object.entries(properties).filter(([key]) => !invalid.includes(key)),
-  );
-}
-
-async function saveContact(input: GrowthAuditFields): Promise<string> {
-  let properties = contactProperties(input);
-
-  for (let attempt = 0; attempt < 3; attempt += 1) {
-    const response = await hubSpot(HUBSPOT_CONTACTS_URL, 'POST', { properties });
-
-    if (response.status === 409) {
-      const conflictBody = await response.json().catch(() => ({}));
-      const contactId = contactIdFromConflict(conflictBody);
-      if (!contactId) {
-        console.error('[growth-audit] HubSpot conflict without a contact id:', JSON.stringify(conflictBody));
-        throw new Error('HubSpot conflict');
-      }
-
-      const patched = await hubSpot(`${HUBSPOT_CONTACTS_URL}/${contactId}`, 'PATCH', { properties });
-      if (patched.ok) return contactId;
-
-      if (patched.status === 400) {
-        const errorBody = await patched.json().catch(() => ({}));
-        const invalid = invalidPropertyNames(errorBody);
-        const next = withoutProperties(properties, invalid);
-        if (invalid.length > 0 && Object.keys(next).length < Object.keys(properties).length) {
-          properties = next;
-          continue;
-        }
-        console.error('[growth-audit] HubSpot update rejected:', JSON.stringify(errorBody));
-        throw new Error('HubSpot contact update failed');
-      }
-
-      const errorBody = await patched.text();
-      console.error(`[growth-audit] HubSpot update failed (${patched.status}):`, errorBody);
-      throw new Error('HubSpot contact update failed');
-    }
-
-    if (response.status === 400) {
-      const errorBody = await response.json().catch(() => ({}));
-      const invalid = invalidPropertyNames(errorBody);
-      const next = withoutProperties(properties, invalid);
-      if (invalid.length > 0 && Object.keys(next).length < Object.keys(properties).length) {
-        properties = next;
-        continue;
-      }
-      console.error('[growth-audit] HubSpot rejected the contact:', JSON.stringify(errorBody));
-      throw new Error('HubSpot contact create failed');
-    }
-
-    if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`[growth-audit] HubSpot create failed (${response.status}):`, errorBody);
-      throw new Error('HubSpot contact create failed');
-    }
-
-    const created = (await response.json()) as { id?: string };
-    if (!created.id) throw new Error('HubSpot contact id missing');
-    return created.id;
-  }
-
-  throw new Error('HubSpot contact create failed');
-}
-
-async function readResponseBody(response: Response): Promise<string> {
-  try {
-    return await response.text();
-  } catch {
-    return '';
-  }
-}
-
-async function saveNote(contactId: string, html: string, brief: string) {
-  const response = await hubSpot(HUBSPOT_NOTES_URL, 'POST', {
-    properties: {
-      hs_timestamp: Date.now().toString(),
-      hs_note_body: html,
-    },
-    associations: [
-      {
-        to: { id: contactId },
-        types: [
-          {
-            associationCategory: 'HUBSPOT_DEFINED',
-            associationTypeId: NOTE_TO_CONTACT,
-          },
-        ],
-      },
-    ],
-  });
-
-  if (!response.ok) {
-    const errorBody = await readResponseBody(response);
-    console.error(`[growth-audit] Note was not saved (${response.status}):`, errorBody);
-    console.error('[growth-audit] Brief for recovery:', brief);
-  }
-}
-
-
 export async function POST(request: NextRequest) {
   try {
     const contentLength = Number(request.headers.get('content-length') ?? 0);
@@ -296,12 +113,39 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const contactId = await saveContact(input);
-    const brief = buildBrief(input);
+    const opportunity = input.opportunity.trim();
+    const result = await captureLead({
+      submissionId: input.submissionId,
+      email: input.email.trim(),
+      contactProperties: contactProperties(input),
+      noteHtml: buildNoteHtml(input),
+      logPrefix: '[growth-audit]',
+      notification: {
+        submissionType: 'Growth Audit',
+        contactName: input.name.trim(),
+        businessName: input.businessName.trim(),
+        email: input.email.trim(),
+        phone: input.phone.trim(),
+        website: normaliseWebsite(input.website),
+        answers: [
+          { label: 'Industry', value: input.industry.trim() },
+          { label: 'Suburb', value: input.suburb.trim() },
+          { label: 'Trying to improve', value: input.improvements.join(', ') },
+          { label: 'Frustration', value: input.frustration.trim() },
+          { label: 'Biggest difference over 6-12 months', value: opportunity || 'Not supplied' },
+          { label: 'Consent', value: 'yes' },
+        ],
+      },
+    });
 
-    await saveNote(contactId, buildNoteHtml(input), brief);
+    if (result.ok === false) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({
+      success: true,
+      notification: result.notification,
+    });
   } catch (error) {
     console.error('[growth-audit] Unexpected error:', error);
     return NextResponse.json(

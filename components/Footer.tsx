@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Instagram, Linkedin, Facebook } from 'lucide-react';
 import AskAiAboutDigest from '@/components/AskAiAboutDigest';
+import CookiePreferencesButton from '@/components/CookiePreferencesButton';
 
 const services = [
     { label: 'Our Solutions', href: '/services' },
@@ -198,6 +199,7 @@ export default function Footer() {
                         >
                             Terms
                         </Link>
+                        <CookiePreferencesButton className="text-[12px] text-accent/35 hover:text-accent transition-colors" />
                     </div>
                 </div>
             </div>

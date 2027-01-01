@@ -1,115 +1,119 @@
-// Requires HUBSPOT_PRIVATE_APP_TOKEN in .env.local - Personal Access Key from HubSpot Development > Keys > Personal Access Key
+import { NextRequest, NextResponse } from 'next/server';
+import { captureLead } from '@/lib/lead-capture';
+import { toHtml } from '@/lib/hubspot';
+import { readSubmissionId } from '@/lib/submission-id';
+import {
+  formatVisibilityAnswers,
+  parseVisibilityAnswers,
+  validateVisibilityAuditLead,
+  type VisibilityAuditLead,
+} from '@/lib/visibility-audit';
 
-import { NextRequest, NextResponse } from "next/server";
-
-const HUBSPOT_CONTACTS_URL = "https://api.hubapi.com/crm/v3/objects/contacts";
-
-interface AuditLeadBody {
-    firstname?: string;
-    email?: string;
-    phone?: string;
-    audit_score?: number;
-    audit_band?: string;
-    audit_suburb?: string;
-    audit_industry?: string;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
 }
 
-function buildHubSpotProperties(body: AuditLeadBody): Record<string, string> {
-    const properties: Record<string, string> = {
-        firstname: body.firstname!.trim(),
-        email: body.email!.trim(),
-        audit_score: String(body.audit_score ?? 0),
-        audit_band: body.audit_band ?? "",
-        audit_suburb: body.audit_suburb ?? "",
-        audit_industry: body.audit_industry ?? "",
-        lead_source_audit: "Visibility Audit",
-    };
-
-    if (body.phone?.trim()) {
-        properties.phone = body.phone.trim();
-    }
-
-    return properties;
+function readString(value: unknown): string {
+  return typeof value === 'string' ? value : '';
 }
 
-function extractContactIdFromConflict(errorBody: unknown): string | null {
-    if (typeof errorBody !== "object" || errorBody === null) return null;
-
-    const message = (errorBody as { message?: string }).message;
-    if (!message) return null;
-
-    const match = message.match(/Existing ID:\s*(\d+)/i);
-    return match ? match[1] : null;
+function readScore(value: unknown): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : 0;
 }
 
-async function hubSpotFetch(url: string, method: string, properties: Record<string, string>) {
-    const token = process.env.HUBSPOT_PRIVATE_APP_TOKEN;
-    if (!token) {
-        throw new Error("HUBSPOT_PRIVATE_APP_TOKEN is not configured");
-    }
+function parseBody(value: unknown): VisibilityAuditLead {
+  const body = isRecord(value) ? value : {};
+  return {
+    submissionId: readSubmissionId(body.submissionId),
+    firstname: readString(body.firstname),
+    email: readString(body.email),
+    phone: readString(body.phone),
+    businessName: readString(body.businessName),
+    suburb: readString(body.audit_suburb) || readString(body.suburb),
+    industry: readString(body.audit_industry) || readString(body.industry),
+    auditScore: readScore(body.audit_score),
+    auditBand: readString(body.audit_band),
+    answers: parseVisibilityAnswers(body.answers),
+  };
+}
 
-    return fetch(url, {
-        method,
-        headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ properties }),
-    });
+function contactProperties(input: VisibilityAuditLead): Record<string, string> {
+  const properties: Record<string, string> = {
+    firstname: input.firstname.trim(),
+    email: input.email.trim(),
+    company: input.businessName.trim(),
+    city: input.suburb.trim(),
+    audit_score: String(input.auditScore),
+    audit_band: input.auditBand,
+    audit_suburb: input.suburb.trim(),
+    audit_industry: input.industry.trim(),
+    lead_source_audit: 'Visibility Audit',
+  };
+
+  if (input.phone.trim()) properties.phone = input.phone.trim();
+  return properties;
+}
+
+function buildNoteHtml(input: VisibilityAuditLead): string {
+  const answerLines = formatVisibilityAnswers(input.answers)
+    .map((line) => toHtml(line))
+    .join('<br>');
+
+  return [
+    '<p><strong>Newcastle Local Business Visibility Audit</strong></p>',
+    `<p><strong>Business:</strong> ${toHtml(input.businessName)}</p>`,
+    `<p><strong>Suburb:</strong> ${toHtml(input.suburb)}</p>`,
+    `<p><strong>Industry:</strong> ${toHtml(input.industry)}</p>`,
+    `<p><strong>Score:</strong> ${toHtml(String(input.auditScore))} (${toHtml(input.auditBand)})</p>`,
+    `<p><strong>Name:</strong> ${toHtml(input.firstname)}<br><strong>Email:</strong> ${toHtml(input.email)}<br><strong>Phone:</strong> ${toHtml(input.phone || 'Not supplied')}</p>`,
+    `<p><strong>Answers:</strong><br>${answerLines}</p>`,
+  ].join('');
 }
 
 export async function POST(request: NextRequest) {
-    try {
-        const body = (await request.json()) as AuditLeadBody;
-
-        if (!body.firstname?.trim() || !body.email?.trim()) {
-            return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-        }
-
-        const properties = buildHubSpotProperties(body);
-
-        let response = await hubSpotFetch(HUBSPOT_CONTACTS_URL, "POST", properties);
-
-        if (response.status === 409) {
-            const conflictBody = await response.json().catch(() => ({}));
-            const contactId = extractContactIdFromConflict(conflictBody);
-
-            if (!contactId) {
-                console.error(
-                    "[audit-lead] HubSpot 409 conflict - could not extract contact ID:",
-                    JSON.stringify(conflictBody)
-                );
-                return NextResponse.json(
-                    { error: "Something went wrong. Please try again." },
-                    { status: 500 }
-                );
-            }
-
-            response = await hubSpotFetch(
-                `${HUBSPOT_CONTACTS_URL}/${contactId}`,
-                "PATCH",
-                properties
-            );
-        }
-
-        if (!response.ok) {
-            const errorBody = await response.text();
-            console.error(
-                `[audit-lead] HubSpot API error (${response.status}):`,
-                errorBody
-            );
-            return NextResponse.json(
-                { error: "Something went wrong. Please try again." },
-                { status: 500 }
-            );
-        }
-
-        return NextResponse.json({ success: true });
-    } catch (error) {
-        console.error("[audit-lead] Unexpected error:", error);
-        return NextResponse.json(
-            { error: "Something went wrong. Please try again." },
-            { status: 500 }
-        );
+  try {
+    const input = parseBody(await request.json());
+    const validationError = validateVisibilityAuditLead(input);
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
+
+    const answerSummary = formatVisibilityAnswers(input.answers).join('\n');
+    const result = await captureLead({
+      submissionId: input.submissionId,
+      email: input.email.trim(),
+      contactProperties: contactProperties(input),
+      noteHtml: buildNoteHtml(input),
+      logPrefix: '[audit-lead]',
+      notification: {
+        submissionType: 'Visibility Audit',
+        contactName: input.firstname.trim(),
+        businessName: input.businessName.trim(),
+        email: input.email.trim(),
+        phone: input.phone.trim(),
+        website: '',
+        answers: [
+          { label: 'Suburb', value: input.suburb.trim() },
+          { label: 'Industry', value: input.industry.trim() },
+          { label: 'Score', value: `${input.auditScore} (${input.auditBand})` },
+          { label: 'Answers', value: answerSummary },
+        ],
+      },
+    });
+
+    if (result.ok === false) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
+    }
+
+    return NextResponse.json({
+      success: true,
+      notification: result.notification,
+    });
+  } catch (error) {
+    console.error('[audit-lead] Unexpected error:', error);
+    return NextResponse.json(
+      { error: 'Something went wrong. Please try again.' },
+      { status: 500 },
+    );
+  }
 }

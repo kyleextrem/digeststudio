@@ -15,14 +15,9 @@ import {
   type GrowthAuditField,
   type GrowthAuditFields,
 } from '@/lib/growth-audit';
-import { trackEvent, trackLead } from '@/lib/track-event';
-import { trackGoogleAdsConversion, getGoogleAdsConfig } from '@/lib/google-ads';
-
-declare global {
-  interface Window {
-    fbq?: (command: 'track', eventName: 'Lead') => void;
-  }
-}
+import { trackEvent } from '@/lib/track-event';
+import { trackEnquirySuccess } from '@/lib/lead-tracking';
+import { getOrCreateSubmissionId } from '@/lib/submission-id';
 
 const inputClass =
   'w-full rounded-2xl border border-[#e4e4e7] bg-white px-4 py-3.5 text-[15px] text-accent placeholder:text-accent/35 transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25';
@@ -187,16 +182,32 @@ export default function GrowthAuditForm() {
     trackEvent('growth_audit_application_submitted');
 
     try {
-      const response = await fetch('/api/growth-audit', {
+      const submissionId = getOrCreateSubmissionId('ds_growth_audit_submission');
+      const body = JSON.stringify({ ...fields, submissionId });
+      let response = await fetch('/api/growth-audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+        body,
       });
 
-      const payload = (await response.json().catch(() => ({}))) as {
+      let payload = (await response.json().catch(() => ({}))) as {
         error?: string;
         fields?: GrowthAuditErrors;
+        notification?: 'sent' | 'pending';
       };
+
+      if (response.ok && payload.notification === 'pending') {
+        response = await fetch('/api/growth-audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body,
+        });
+        payload = (await response.json().catch(() => ({}))) as {
+          error?: string;
+          fields?: GrowthAuditErrors;
+          notification?: 'sent' | 'pending';
+        };
+      }
 
       if (!response.ok) {
         if (payload.fields) setErrors(payload.fields);
@@ -210,14 +221,7 @@ export default function GrowthAuditForm() {
 
       if (!leadTracked.current) {
         leadTracked.current = true;
-        window.fbq?.('track', 'Lead');
-        
-        const adsConfig = getGoogleAdsConfig();
-        if (adsConfig.growthAuditLabel) {
-          trackGoogleAdsConversion(adsConfig.growthAuditLabel);
-        }
-        
-        trackLead({ form: 'growth_audit' });
+        trackEnquirySuccess('growth_audit');
       }
 
       setSucceeded(true);

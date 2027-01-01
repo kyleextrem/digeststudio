@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackEnquirySuccess } from '@/lib/lead-tracking';
 
 declare global {
   interface Window {
@@ -118,6 +119,9 @@ export default function ContactForm() {
         target: `#${TARGET_ID}`,
         onFormReady: () => {
           if (rootRef.current) dedupeFormChildren(rootRef.current);
+        },
+        onFormSubmitted: () => {
+          trackEnquirySuccess('contact');
         },
       });
 

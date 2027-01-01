@@ -54,7 +54,14 @@ const PrivacyPage: React.FC = () => {
                     </section>
 
                     <section>
-                        <h2 className="text-3xl font-heading font-bold text-accent mb-4">5. Contact Us</h2>
+                        <h2 className="text-3xl font-heading font-bold text-accent mb-4">5. Cookies</h2>
+                        <p>
+                            Optional analytics cookies (Google Analytics) and advertising measurement cookies (Meta Pixel and Google Ads) stay off unless you allow them. You can change your choice at any time using Cookie preferences in the footer.
+                        </p>
+                    </section>
+
+                    <section>
+                        <h2 className="text-3xl font-heading font-bold text-accent mb-4">6. Contact Us</h2>
                         <p>
                             If you have any questions about this privacy policy or our privacy practices, please contact us at:
                         </p>
