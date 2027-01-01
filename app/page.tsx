@@ -9,6 +9,7 @@ import CalLink from '@/components/CalLink';
 import { ArrowRight, Check } from 'lucide-react';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbSchema } from '@/lib/schema';
+import { SITE_URL } from '@/lib/business';
 import Link from 'next/link';
 
 export const metadata: Metadata = pageMetadata({
@@ -31,6 +32,8 @@ const homeBreadcrumb = breadcrumbSchema([{ name: 'Home', path: '/' }]);
 export default function Home() {
   return (
     <>
+      {/* Next Metadata strips the trailing slash; keep an explicit homepage canonical. */}
+      <link rel="canonical" href={`${SITE_URL}/`} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeBreadcrumb) }}

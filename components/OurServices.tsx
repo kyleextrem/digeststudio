@@ -19,8 +19,8 @@ const services = [
         title: 'Website Design',
         outcome: 'Convert visitors into enquiries',
         description:
-            'Fast, clear sites built for local businesses - not templates dressed up as brands.',
-        href: '/services/website-development',
+            'Fast, clear sites built for local businesses, not templates dressed up as brands.',
+        href: '/web-design-newcastle-nsw',
     },
     {
         icon: MapPin,

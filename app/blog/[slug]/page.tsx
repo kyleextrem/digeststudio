@@ -9,13 +9,18 @@ import { notFound } from 'next/navigation';
 import { articleSchema, breadcrumbSchema } from '@/lib/schema';
 import { SITE_URL } from '@/lib/seo';
 import AuthorByline from '@/components/AuthorByline';
-import { FOUNDER } from '@/lib/business';
+import { absoluteUrl, FOUNDER, SITE_NAME } from '@/lib/business';
 
 export const revalidate = 60;
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+/** Strip a trailing brand suffix from Sanity titles so the root title.template does not double it. */
+function displayTitle(raw: string): string {
+  return raw.replace(new RegExp(`\\s*\\|\\s*${SITE_NAME}\\s*$`, 'i'), '').trim();
+}
 
 export async function generateStaticParams() {
   const slugs = await client.fetch(postSlugsQuery);
@@ -32,28 +37,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const title = displayTitle(post.title);
   const imageUrl = post.mainImage
     ? urlFor(post.mainImage).width(1200).height(630).url()
     : `${SITE_URL}/og-image.png`;
+  const canonical = absoluteUrl(`/blog/${slug}`);
 
   return {
-    title: post.title,
+    title,
     description: post.excerpt,
     alternates: {
-      canonical: `/blog/${slug}`,
+      canonical,
     },
     openGraph: {
-      title: post.title,
+      title: `${title} | ${SITE_NAME}`,
       description: post.excerpt,
-      url: `${SITE_URL}/blog/${slug}`,
-      siteName: 'Digest Studio',
+      url: canonical,
+      siteName: SITE_NAME,
       locale: 'en_AU',
       type: 'article',
-      images: [{ url: imageUrl, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
+      title: `${title} | ${SITE_NAME}`,
       description: post.excerpt,
       images: [imageUrl],
     },
@@ -74,11 +81,12 @@ export default async function BlogPostPage({ params }: Props) {
 
   const dateModified = post._updatedAt || post.publishedAt;
   const topics: string[] = Array.isArray(post.topics) ? post.topics : [];
+  const title = displayTitle(post.title);
 
   const schemas = [
     articleSchema({
-      title: post.title,
-      description: post.excerpt || post.title,
+      title,
+      description: post.excerpt || title,
       path: `/blog/${slug}`,
       image: imageUrl,
       datePublished: post.publishedAt,
@@ -87,7 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
     breadcrumbSchema([
       { name: 'Home', path: '/' },
       { name: 'Blog', path: '/blog' },
-      { name: post.title, path: `/blog/${slug}` },
+      { name: title, path: `/blog/${slug}` },
     ]),
   ];
 
@@ -123,13 +131,13 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
           </div>
           <h1 className="mb-8 font-heading text-4xl font-bold leading-tight text-accent md:text-6xl">
-            {post.title}
+            {title}
           </h1>
           {post.mainImage && (
             <div className="relative mb-12 aspect-[16/9] w-full overflow-hidden rounded-[32px]">
               <Image
                 src={urlFor(post.mainImage).url()}
-                alt={post.title}
+                alt={title}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover"

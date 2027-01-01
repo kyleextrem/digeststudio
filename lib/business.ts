@@ -102,10 +102,22 @@ export const CORE_SERVICES = [
       'Design and development of websites for local businesses, including structure, content and conversion-focused pages.',
   },
   {
+    name: 'Web Design Newcastle NSW',
+    href: '/web-design-newcastle-nsw',
+    description:
+      'Web design for Newcastle and Lake Macquarie small businesses, with published pricing from $2,500.',
+  },
+  {
     name: 'Local SEO',
     href: '/local-seo-newcastle-nsw',
     description:
       'Improving visibility in Google Search and Maps for businesses serving Newcastle and the Hunter region.',
+  },
+  {
+    name: 'Google Ads Newcastle NSW',
+    href: '/google-ads-newcastle-nsw',
+    description:
+      'Google Ads management for Newcastle and Lake Macquarie small businesses.',
   },
   {
     name: 'AI Search Optimisation',
@@ -135,7 +147,7 @@ export const CORE_SERVICES = [
     name: 'Paid Advertising',
     href: '/services/paid-ads',
     description:
-      'Meta and Google campaigns set up and managed for local demand.',
+      'Meta and Google campaign strategy, setup and management for local demand.',
   },
   {
     name: 'Local Advertising',

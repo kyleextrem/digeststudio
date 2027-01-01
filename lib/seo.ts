@@ -37,21 +37,28 @@ export function pageMetadata({
   noIndex = false,
   absoluteTitle = false,
 }: PageMetaInput): Metadata {
-  const url = absoluteUrl(path);
   const socialTitle =
     ogTitle ?? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`);
   const socialDescription = ogDescription ?? description;
 
+  // Absolute www canonicals. Homepage omits Metadata alternates because Next
+  // normalises away the trailing slash; app/page.tsx injects the link instead.
+  const ogUrl = path === '/' ? `${SITE_URL}/` : absoluteUrl(path);
+
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: {
-      canonical: path === '/' ? SITE_URL : path,
-    },
+    ...(path === '/'
+      ? {}
+      : {
+          alternates: {
+            canonical: absoluteUrl(path),
+          },
+        }),
     openGraph: {
       title: socialTitle,
       description: socialDescription,
-      url,
+      url: ogUrl,
       siteName: SITE_NAME,
       locale: 'en_AU',
       type,
