@@ -12,12 +12,12 @@ import { ENTITY_IDS, FOUNDSIDE, SITE_URL } from '@/lib/business';
 import { OfferFaqItem } from '@/components/FaqAccordion';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'AI Search Optimisation through Foundside | Digest Studio',
+  title: 'AI Search Optimisation Newcastle | Digest Studio',
   description:
-    'Learn how AI search optimisation fits alongside traditional SEO and Digest Studio marketing. Dedicated managed AI search is delivered through Foundside, Digest Media\'s specialist AI search agency.',
+    'How Newcastle businesses get recommended in ChatGPT and Google AI Overviews. Specialist managed AI search through Foundside, alongside Digest Studio marketing.',
   path: '/services/ai-search-optimisation',
   absoluteTitle: true,
-  ogTitle: 'AI Search Optimisation through Foundside | Digest Studio',
+  ogTitle: 'AI Search Optimisation Newcastle | Digest Studio',
 });
 
 const faqs = [
@@ -137,15 +137,16 @@ export default function AiSearchOptimisationPage() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <span className="mb-5 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              Through Foundside · AEO · GEO
+              Newcastle · Through Foundside · AEO · GEO
             </span>
             <h1 className="mb-6 font-heading text-[2.5rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl md:text-[3.25rem]">
-              AI search optimisation, delivered through Foundside.
+              AI search optimisation for Newcastle businesses, through Foundside.
             </h1>
             <p className="mb-10 max-w-2xl text-lg leading-relaxed text-white/55 md:text-xl">
               Digest Studio works alongside Foundside, our specialist AI search
-              optimisation business, to help Australian businesses improve how they
-              appear when customers use AI to research and compare providers.
+              optimisation business, to help Newcastle and Australian businesses
+              improve how they appear when customers use AI to research and compare
+              providers.
             </p>
             <div className="mb-8 flex flex-wrap items-center gap-4">
               <a
@@ -189,7 +190,7 @@ export default function AiSearchOptimisationPage() {
             It sits alongside SEO, Answer Engine Optimisation (AEO) and Generative
             Engine Optimisation (GEO). In practical terms, that means stronger
             technical foundations, clearer business identity, answer-first content
-            and trustworthy external signals - not keyword stuffing or unsupported
+            and trustworthy external signals, not keyword stuffing or unsupported
             claims.
           </p>
           <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
@@ -210,6 +211,49 @@ export default function AiSearchOptimisationPage() {
       <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
+            How Newcastle businesses get recommended by AI
+          </h2>
+          <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
+            When someone asks ChatGPT, Google AI Overviews or similar tools for a
+            plumber in Newcastle, a cafe near Lake Macquarie, or who to trust for a
+            local service, those systems lean on public information they can
+            reconcile: your website, Google Business Profile, reviews, directories and
+            other credible mentions. If that picture is thin, inconsistent or
+            missing local detail, you are harder to recommend accurately.
+          </p>
+          <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
+            The honest work looks familiar. Clear service pages for Newcastle and
+            nearby suburbs, consistent name and contact details, genuine reviews,
+            and content that answers how locals actually ask questions. Digest Studio
+            strengthens those foundations through websites,{' '}
+            <Link
+              href="/local-seo-newcastle-nsw"
+              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
+            >
+              local SEO
+            </Link>
+            , content and{' '}
+            <Link
+              href="/services/reputation-management"
+              className="font-medium text-accent underline underline-offset-4 hover:text-primary"
+            >
+              reputation management
+            </Link>
+            . Specialist managed AI search optimisation, AI visibility audits and
+            recommendation monitoring sit with Foundside.
+          </p>
+          <p className="text-[15px] leading-relaxed text-accent/60 md:text-base">
+            Recommendations, citations and rankings cannot be guaranteed. Models
+            change, sources vary, and outcomes depend on factors outside any
+            agency&apos;s control. The goal is clearer foundations that make accurate
+            recommendations more likely, not hype about being first forever.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
             How AI search fits a broader marketing strategy
           </h2>
           <p className="mb-5 text-[15px] leading-relaxed text-accent/60 md:text-base">
@@ -228,7 +272,7 @@ export default function AiSearchOptimisationPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
+      <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl">
           <h2 className="mb-4 font-heading text-3xl font-bold tracking-tight text-accent md:text-[2.25rem]">
             Traditional SEO and AI search
@@ -273,7 +317,7 @@ export default function AiSearchOptimisationPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#f0f0f0] bg-[#fafafa] px-6 py-16 md:py-20">
+      <section className="border-t border-[#f0f0f0] px-6 py-16 md:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 max-w-2xl md:mb-12">
             <span className="mb-3 block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">

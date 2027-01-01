@@ -34,6 +34,21 @@ const nextConfig = {
       },
     ];
   },
+  // Next Metadata strips the trailing slash from HTML rel=canonical on '/'.
+  // HTTP Link is a valid canonical signal and keeps the self-referencing www URL.
+  async headers() {
+    return [
+      {
+        source: '/',
+        headers: [
+          {
+            key: 'Link',
+            value: '<https://www.digeststudio.com.au/>; rel="canonical"',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

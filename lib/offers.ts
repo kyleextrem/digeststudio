@@ -60,6 +60,13 @@ export type OfferRelatedLink = {
   description?: string;
 };
 
+export type OfferContextLink = {
+  before: string;
+  label: string;
+  href: string;
+  after?: string;
+};
+
 export type OfferPageData = {
   slug: string;
   path: string;
@@ -77,6 +84,8 @@ export type OfferPageData = {
   proofLine: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
+  /** Prominent in-copy link shown directly under the hero. */
+  contextLink?: OfferContextLink;
   audienceIntro: string;
   audiences: OfferAudience[];
   inclusionsIntro: string;
@@ -526,20 +535,26 @@ export const websiteDesign: OfferPageData = {
   slug: 'website-development',
   path: '/services/website-development',
   breadcrumbParent: { label: 'Services', href: '/services' },
-  name: 'Website Design',
+  name: 'Website Development',
   eyebrow: 'Custom websites · From $2,500',
   price: 'From $2,500',
-  seoTitle: 'Website Design Newcastle | Digest Studio',
+  seoTitle: 'Website Development Process & Support | Digest Studio',
   metaDescription:
-    'Custom websites for Newcastle businesses. Fast, conversion-focused and built to be found - not dragged out of a template. From $2,500.',
-  h1: 'A website that wins enquiries.',
-  h1Accent: 'Not just looks good.',
+    'What is included in a Digest Studio website build: discovery, custom pages, SEO foundations, launch and ongoing support. From $2,500.',
+  h1: 'Website development with a clear process.',
+  h1Accent: 'And support after launch.',
   heroSupport:
-    'Custom-coded sites for Newcastle businesses - fast, clear, and built so locals can find you and know what to do next.',
+    'From discovery to launch: custom pages, conversion-focused copy, forms that match how you take enquiries, and 14 days of support once you are live.',
   proofLine: 'Typically live in 14 days · Mobile-first · SEO foundations included',
   primaryCta: { label: 'Book a Free Strategy Call', href: CAL },
   secondaryCta: { label: 'See Launch Pack', href: '/packages/local-launch-pack' },
-  audienceIntro: 'For businesses that have outgrown DIY builders - or never had a site that worked.',
+  contextLink: {
+    before: 'Looking for web design for Newcastle small businesses? Start on our ',
+    label: 'Web Design Newcastle NSW',
+    href: '/web-design-newcastle-nsw',
+    after: ' page for local pricing context, case studies and common buyer questions.',
+  },
+  audienceIntro: 'For businesses that have outgrown DIY builders, or never had a site that worked.',
   audiences: [
     {
       title: 'Your site is slow or confusing',
@@ -671,13 +686,13 @@ export const contentMarketing: OfferPageData = {
   breadcrumbParent: { label: 'Services', href: '/services' },
   name: 'Content Marketing',
   eyebrow: 'Content that keeps you visible',
-  seoTitle: 'Content Marketing Newcastle | Digest Studio',
+  seoTitle: 'Photo, Video & Content for Locals | Digest Studio',
   metaDescription:
-    'Photography, video, email and social content for Newcastle businesses - made to build trust and drive enquiries.',
+    'Photography, video, email and social content for Newcastle businesses, made to build trust and drive enquiries.',
   h1: 'Stay top of mind.',
   h1Accent: 'Between searches.',
   heroSupport:
-    'Photography, video, email and social that make your business feel present - so when locals need you, they already know your name.',
+    'Photography, video, email and social that make your business feel present, so when locals need you, they already know your name.',
   proofLine: 'Local shoots · Digest-ready assets · Built for Newcastle audiences',
   primaryCta: { label: 'Book a Free Strategy Call', href: CAL },
   secondaryCta: { label: 'See Growth Partner', href: '/packages/growth-partner' },
@@ -800,19 +815,25 @@ export const paidAds: OfferPageData = {
   slug: 'paid-ads',
   path: '/services/paid-ads',
   breadcrumbParent: { label: 'Services', href: '/services' },
-  name: 'Paid Ads',
+  name: 'Paid Advertising',
   eyebrow: 'Meta & Google campaigns',
-  seoTitle: 'Paid Ads Management Newcastle | Digest Studio',
+  seoTitle: 'Meta & Search Ads Strategy Newcastle | Digest Studio',
   metaDescription:
-    'Meta and Google ads for Newcastle businesses. Strategy, setup, optimisation and reporting - managed locally.',
-  h1: 'Paid attention.',
-  h1Accent: 'When organic needs a push.',
+    'Meta and Google campaign strategy, setup, optimisation and clear reporting for Newcastle businesses.',
+  h1: 'Paid advertising that supports local demand.',
+  h1Accent: 'Not set and forget.',
   heroSupport:
-    'Meta or Google campaigns built for local demand - set up, managed and reported without the agency fog.',
+    'Meta or Google campaigns built for local demand: set up, managed and reported without the agency fog.',
   proofLine: 'Local targeting · Clear reporting · Pairs with Digest & SEO',
   primaryCta: { label: 'Book a Free Strategy Call', href: CAL },
   secondaryCta: { label: 'See all services', href: '/services' },
-  audienceIntro: 'For businesses ready to buy reach - with someone watching the numbers.',
+  contextLink: {
+    before: 'Need Google Ads management for a Newcastle small business? See ',
+    label: 'Google Ads Newcastle NSW',
+    href: '/google-ads-newcastle-nsw',
+    after: ' for how we approach Search and Performance Max locally.',
+  },
+  audienceIntro: 'For businesses ready to buy reach, with someone watching the numbers.',
   audiences: [
     {
       title: 'You need leads this month',
@@ -906,7 +927,7 @@ export const paidAds: OfferPageData = {
     },
     {
       question: 'What\'s a sensible starting budget?',
-      answer: 'It depends on your ticket size and market. We\'ll recommend a test budget on the strategy call - not a vanity number.',
+      answer: 'It depends on your ticket size and market. We\'ll recommend a test budget on the strategy call, not a vanity number.',
     },
     {
       question: 'Meta or Google?',
@@ -925,10 +946,15 @@ export const paidAds: OfferPageData = {
       answer: 'Yes. Many clients run organic compounding and paid bursts together.',
     },
   ],
+  relatedLinks: [
+    {
+      label: 'Google Ads Newcastle NSW',
+      href: '/google-ads-newcastle-nsw',
+      description:
+        'Dedicated Google Ads management page for Newcastle and Lake Macquarie small businesses.',
+    },
+  ],
 };
-
-// Fix accidental `answer` in why for paidAds - I made a typo
-// I'll fix in the write by correcting paidAds why item
 
 export const advancedSeo: OfferPageData = {
   slug: 'advanced-seo',
@@ -936,17 +962,17 @@ export const advancedSeo: OfferPageData = {
   breadcrumbParent: { label: 'Services', href: '/services' },
   name: 'Advanced SEO',
   eyebrow: 'Authority & search growth',
-  seoTitle: 'Advanced SEO Newcastle | Digest Studio',
+  seoTitle: 'Technical & Authority SEO Newcastle | Digest Studio',
   metaDescription:
-    'Advanced SEO for Newcastle businesses ready to go beyond basic local listings - technical depth, content and authority.',
+    'Advanced SEO beyond basic local listings: technical depth, useful content and authority work for Newcastle businesses.',
   h1: 'Rank for the searches',
   h1Accent: 'that pay.',
   heroSupport:
-    'Deeper SEO for businesses that have outgrown basics - technical work, content that answers real queries, and authority that compounds.',
+    'Deeper SEO for businesses that have outgrown basics: technical work, content that answers real queries, and authority that compounds.',
   proofLine: 'Local + broader search · Technical & content · Built for the Hunter market',
   primaryCta: { label: 'Book a Free Strategy Call', href: CAL },
   secondaryCta: { label: 'AI search through Foundside', href: '/services/ai-search-optimisation' },
-  audienceIntro: 'For businesses that already show up sometimes - and want to own the category.',
+  audienceIntro: 'For businesses that already show up sometimes, and want to own the category.',
   audiences: [
     {
       title: 'You\'re stuck on page two',

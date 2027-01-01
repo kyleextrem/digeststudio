@@ -35,7 +35,8 @@ const homeMeta = pageMetadata({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  // Trailing slash so homepage relative canonical resolves to ...com.au/
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
     default: 'Marketing Agency Newcastle NSW | Digest Studio',
     template: '%s | Digest Studio',

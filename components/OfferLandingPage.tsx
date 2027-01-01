@@ -143,6 +143,23 @@ export default function OfferLandingPage({ offerId }: { offerId: string }) {
         </div>
       </section>
 
+      {data.contextLink && (
+        <section className="border-b border-[#f0f0f0] bg-[#fafafa] px-6 py-8 md:py-10">
+          <div className="mx-auto max-w-3xl">
+            <p className="text-[15px] leading-relaxed text-accent/65 md:text-base">
+              {data.contextLink.before}
+              <Link
+                href={data.contextLink.href}
+                className="font-semibold text-accent underline underline-offset-4 hover:text-primary"
+              >
+                {data.contextLink.label}
+              </Link>
+              {data.contextLink.after}
+            </p>
+          </div>
+        </section>
+      )}
+
       {/* 2. Who this is for */}
       <section className="px-6 py-16 md:py-20">
         <div className="mx-auto max-w-7xl">

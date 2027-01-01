@@ -93,11 +93,25 @@ const additional = [
     href: '/services/website-development' as string | null,
   },
   {
-    title: 'Paid Ads',
+    title: 'Web Design Newcastle',
     description:
-      'Meta or Google campaigns set up, managed and optimised for local demand.',
+      'Newcastle web design page with pricing from $2,500, local case studies and buyer questions.',
+    visual: 'website' as const,
+    href: '/web-design-newcastle-nsw' as string | null,
+  },
+  {
+    title: 'Paid Advertising',
+    description:
+      'Meta or Google campaign strategy, setup and optimisation for local demand.',
     visual: 'ads' as const,
     href: '/services/paid-ads' as string | null,
+  },
+  {
+    title: 'Google Ads Newcastle',
+    description:
+      'Google Ads management for Newcastle and Lake Macquarie small businesses.',
+    visual: 'ads' as const,
+    href: '/google-ads-newcastle-nsw' as string | null,
   },
   {
     title: 'Additional Content',
